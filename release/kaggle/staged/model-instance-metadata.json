@@ -1,6 +1,6 @@
 {
-  "ownerSlug": "labeldose-builder",
-  "modelSlug": "labeldose-qwen3-5-0-8b-lora",
+  "ownerSlug": "vrajeshchary",
+  "modelSlug": "labeldose-qwen3-5-2b-lora",
   "instanceSlug": "qwen3-5-0-8b-lora-v1",
   "framework": "Transformers",
   "overview": "PEFT LoRA adapter for Qwen/Qwen3.5-0.8B (rev 2fc06364715b967f1860aea9cf38778875588b17) trained via Adaption AutoScientist on CC0-1.0 openFDA drug label dosing rules with deterministic guardrail verification.",
