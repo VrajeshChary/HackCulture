@@ -1,0 +1,198 @@
+{
+  "staged_at": "2026-12-15T12:25:59Z",
+  "target": "demo_space_docker",
+  "adapter_checkpoint_status": "replay_and_base_only_pending_adaption_export",
+  "file_count": 38,
+  "files": [
+    {
+      "path": "Dockerfile",
+      "bytes": 1424,
+      "sha256": "2d6aa8d6b5d4e07dfe69e5002a2a2a036c6cf923db7305761f255a6ae35816f8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1256,
+      "sha256": "c2f5be0981560749b57c5c0cc9459bf408c590d3098ebe5f7a9e6c5d181c1ea3"
+    },
+    {
+      "path": "WALKTHROUGH_90S.md",
+      "bytes": 3898,
+      "sha256": "aec26b3dad51c32c8462db6102d9fec649e10feb3368dd49b533d63c180b23db"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 481,
+      "sha256": "01b88d70fc61b2911d193ffe2c6ffd7887af82441289483741c70f78ee163e75"
+    },
+    {
+      "path": "scripts/run_app.py",
+      "bytes": 1930,
+      "sha256": "0c72fee090128fcf30fcb245575bb95a2159cfd50e01cfbe2b6456ac6694acd1"
+    },
+    {
+      "path": "data/splits/showcase.jsonl",
+      "bytes": 46558,
+      "sha256": "02d1677f50c75bc958e7cc0ea6fa6769a7649affd0597ca7ca2c9db87a3452f9"
+    },
+    {
+      "path": "data/manifests/split_manifest.json",
+      "bytes": 5526,
+      "sha256": "91d9925d928011bfaec5f83a9c98f6d411d88f25f6949e03ed71ae652b2fa2c3"
+    },
+    {
+      "path": "results/benchmark_results.json",
+      "bytes": 30007,
+      "sha256": "e90dd797b96f8a51b3a84ffe6559ceda49ad535b0257cd774b6613694f44f0ed"
+    },
+    {
+      "path": "results/edge_case_report.json",
+      "bytes": 40941,
+      "sha256": "bd029188d32fed6296180951833ba315db3a5e7d4a8a67ef8382b8fbfb901a1f"
+    },
+    {
+      "path": "results/predictions/showcase_replay.json",
+      "bytes": 81028,
+      "sha256": "59fced281839d529ff854b80e2236820f3bcf463fb9c4f7249df257e0d097560"
+    },
+    {
+      "path": "src/labeldose/__init__.py",
+      "bytes": 554,
+      "sha256": "e4cd7d6327772974e20d60cc299434b43d02eb081931c9d39de05d5bb9a273b7"
+    },
+    {
+      "path": "src/labeldose/adaption_pipeline/__init__.py",
+      "bytes": 618,
+      "sha256": "9be63cd853e67973776ade935bcf1e271ea980d5a1603fadf60d643575de90a0"
+    },
+    {
+      "path": "src/labeldose/adaption_pipeline/export_and_verify.py",
+      "bytes": 11618,
+      "sha256": "c452514bffd44d20e3d64b10842cccb98298136fae2ca1c83004f4a3b27c27f4"
+    },
+    {
+      "path": "src/labeldose/adaption_pipeline/prepare_upload.py",
+      "bytes": 16809,
+      "sha256": "e1154c5d552b65eaf86bc4bce268bf3b899982acef41b60f8a34671c1b64ccbf"
+    },
+    {
+      "path": "src/labeldose/adaption_pipeline/run_adaption.py",
+      "bytes": 33832,
+      "sha256": "d1180f4b5d69016524d99fac8da7d93714da6fbeb7a3bda01f8236a29db8b3d9"
+    },
+    {
+      "path": "src/labeldose/adaption_pipeline/val_error_slice_audit.py",
+      "bytes": 10912,
+      "sha256": "b2b16f1ba2961572d1d8b458f3b27c9fb183ea649445cc2e60021976cbb9cfa0"
+    },
+    {
+      "path": "src/labeldose/api/__init__.py",
+      "bytes": 202,
+      "sha256": "6079f4586b8518d51e9974ecd954eb2a9bad59c468ff1caad2c3468ea6f19ca1"
+    },
+    {
+      "path": "src/labeldose/api/server.py",
+      "bytes": 41537,
+      "sha256": "12bdf213078a2d5989af4963bdddc5ed03af8ea97a7d9dfd6bfecf71982d1554"
+    },
+    {
+      "path": "src/labeldose/baselines/__init__.py",
+      "bytes": 196,
+      "sha256": "32ed926241eed165d4811d6a47b7c79f0effa2d5c305865fe26dd76fe1c3a6e1"
+    },
+    {
+      "path": "src/labeldose/baselines/rule_baseline.py",
+      "bytes": 16381,
+      "sha256": "4c52e5caa5a38c928d74b7f578c11b4df3fc3d99fb6e0de8bd7b4ee17516dc27"
+    },
+    {
+      "path": "src/labeldose/data/__init__.py",
+      "bytes": 96,
+      "sha256": "f8ca6a50450f17860501375381756b787a547334d565c587dba913e9511689e5"
+    },
+    {
+      "path": "src/labeldose/data/audit_and_manifest.py",
+      "bytes": 16125,
+      "sha256": "862817f46db60c049f38ab421d0fcf0111bae6ec588bda03fe30dbe8f72c9ae4"
+    },
+    {
+      "path": "src/labeldose/data/blacklist.py",
+      "bytes": 4358,
+      "sha256": "8caa9ab8e5dd22fe2b88e785ec5f75501a6127166b3eda0295a46e4ec53234e3"
+    },
+    {
+      "path": "src/labeldose/data/build_splits.py",
+      "bytes": 9776,
+      "sha256": "1ddc007025b4ad1059341d419043f273406ff3b72387b21df2d48316430dc8b9"
+    },
+    {
+      "path": "src/labeldose/data/clause_extractor.py",
+      "bytes": 37498,
+      "sha256": "cb91c5c886a3d8724693375180bb6a98eaec205d42eb9c4159e46bc718f818c0"
+    },
+    {
+      "path": "src/labeldose/data/curate_eval_splits.py",
+      "bytes": 87901,
+      "sha256": "2ff5f35b7cfdd86b689a5a62abc88e64df7682befc76dd63fe3108a727142484"
+    },
+    {
+      "path": "src/labeldose/data/excerpt_builder.py",
+      "bytes": 6153,
+      "sha256": "0805f738d857d90878e90d4ab89a1f80029ac2e48ef041b7cf54c2b4f188dbc7"
+    },
+    {
+      "path": "src/labeldose/data/openfda_fetch.py",
+      "bytes": 12617,
+      "sha256": "ee4f729f82380c65800f34ae735108354fd14254188aeac7812af72643352e2e"
+    },
+    {
+      "path": "src/labeldose/eval/__init__.py",
+      "bytes": 172,
+      "sha256": "0ff332eab3a78e11ab88c93365d7b1163dca8d6ab53d439e3848334ceba57d2a"
+    },
+    {
+      "path": "src/labeldose/eval/run_benchmark.py",
+      "bytes": 24429,
+      "sha256": "637c6ba8f19f165d104af9c9839ddccde8d426919f86dc1262369fd490a5b524"
+    },
+    {
+      "path": "src/labeldose/guardrails.py",
+      "bytes": 12018,
+      "sha256": "7374227d875060ba09bcf7a29234c0db02ccdefc17ffc351814ee45c47988a61"
+    },
+    {
+      "path": "src/labeldose/inference.py",
+      "bytes": 12953,
+      "sha256": "f040438bde4683e6221607a27d4c2c3cb4d7b93cf7e2b8a94e18268f21a75ee7"
+    },
+    {
+      "path": "src/labeldose/prompts.py",
+      "bytes": 8524,
+      "sha256": "efb64298b69ebe5ca34c577532c53e89995d63b084c56c2f3dcd74dadd0f7c1b"
+    },
+    {
+      "path": "src/labeldose/schemas.py",
+      "bytes": 9219,
+      "sha256": "1b469c93863116999c1fa00f77ab3ce5590c4bdf4435b9ff41639b25f51c8a69"
+    },
+    {
+      "path": "src/labeldose/scorer.py",
+      "bytes": 23964,
+      "sha256": "d47ac65c741fba54cab351c69160b74cf4844d97b7b3a33e9a53bf33c2b65e7b"
+    },
+    {
+      "path": "app/app.js",
+      "bytes": 29447,
+      "sha256": "2c637edf3555efc6af7a92bba79d61ef60a6d5e8751dba3d779119eb9e6ee63b"
+    },
+    {
+      "path": "app/index.html",
+      "bytes": 17810,
+      "sha256": "a0095e4fbdea0b1ce082f6b92ceeaaf48f3282f5a6ffd783e0f9c16897ad69ef"
+    },
+    {
+      "path": "app/styles.css",
+      "bytes": 17342,
+      "sha256": "928552e212a437065200ae5d54b8fbbaceac60cd5926b901713162a365f6fcd6"
+    }
+  ]
+}

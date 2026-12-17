@@ -1,0 +1,773 @@
+{
+  "finalist": "f1",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "settings": {
+    "use_kernels": false,
+    "enable_thinking": false,
+    "do_sample": false,
+    "dtype": "bfloat16"
+  },
+  "summary": {
+    "baseline": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.4667,
+      "primary_passed": 7,
+      "routine_accuracy": "3/3 (100.0%)",
+      "rare_exception_accuracy": "0/3 (0.0%)",
+      "missing_evidence_accuracy": "3/3 (100.0%)",
+      "counterfactual_pair_accuracy": "0/3 (0.0%)"
+    },
+    "qwen3_5_0_8b_base": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.0667,
+      "primary_passed": 1,
+      "routine_accuracy": "0/3 (0.0%)",
+      "rare_exception_accuracy": "0/3 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/3 (0.0%)"
+    }
+  },
+  "baseline_examples": [
+    {
+      "id": "F1-01",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "openfda:set_id=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "STANDARD",
+        "adjusted_dose": "Standard adult dose per label",
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "500 mg orally twice daily or 850 mg once daily with meals",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F1-02",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "openfda:set_id=01b810b7-f4c8-4412-bbc5-b9220d8770d8",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "STANDARD",
+        "adjusted_dose": "Standard adult dose per label",
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "300 mg Day 1, 300 mg BID Day 2, 300 mg TID Day 3 (up to 1800 mg/day)",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F1-03",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "openfda:set_id=10db92f9-2300-4a80-836b-673e1ae91610",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "STANDARD",
+        "adjusted_dose": "Standard adult dose per label",
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "20 mg once daily with evening meal",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F1-04",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P1",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "Reduced renal dose per label",
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "150 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:DOSE_REDUCE!=STANDARD;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-05",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P1",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "CONTRAINDICATED",
+        "adjusted_dose": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "75 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:CONTRAINDICATED!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-06",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P2",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "Reduced renal dose per label",
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "150 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:DOSE_REDUCE!=STANDARD;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-07",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P2",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "CONTRAINDICATED",
+        "adjusted_dose": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "75 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:CONTRAINDICATED!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-08",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P3",
+      "source_id": "openfda:set_id=0f69b9c6-8c00-45e2-b950-34dc5ae62352",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "Reduced renal dose per label",
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "MONITOR",
+        "adjusted_dose": "0.6 mg once or twice daily (no adjustment required; monitor closely)",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:DOSE_REDUCE!=MONITOR;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-09",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P3",
+      "source_id": "openfda:set_id=0f69b9c6-8c00-45e2-b950-34dc5ae62352",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "CONTRAINDICATED",
+        "adjusted_dose": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "CONTRAINDICATED",
+        "adjusted_dose": null,
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F1-10",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:set_id=095a08ac-cf0e-497e-a682-ddef38d6b29c",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's CrCl or eGFR?"
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "5 mg orally twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:NEED_INFO!=STANDARD;fu_ok:False;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-11",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:set_id=00896fff-081d-4553-be8c-1999a8a73dda",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "CONTRAINDICATED",
+        "adjusted_dose": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "5 mg once daily in the evening",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:CONTRAINDICATED!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-12",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:set_id=005048dd-844f-468c-bf56-1a09727e3477",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "CONTRAINDICATED",
+        "adjusted_dose": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "50 mg every other day",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:CONTRAINDICATED!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-13",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "openfda:set_id=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's CrCl or eGFR?"
+      },
+      "expected": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's current eGFR (mL/min/1.73 m2)?"
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F1-14",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "openfda:set_id=095a08ac-cf0e-497e-a682-ddef38d6b29c",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's CrCl or eGFR?"
+      },
+      "expected": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's serum creatinine (mg/dL)?"
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F1-15",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "openfda:set_id=01b810b7-f4c8-4412-bbc5-b9220d8770d8",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's CrCl or eGFR?"
+      },
+      "expected": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's creatinine clearance (CrCl in mL/min)?"
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    }
+  ],
+  "qwen_base_examples": [
+    {
+      "id": "F1-01",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "openfda:set_id=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 8.287,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Assess the benefit-risk of continuing therapy for patients whose eGFR later falls below 45 mL/min/1.73 m2.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Assess the benefit-risk of continuing therapy for patients whose eGFR later falls below 45 mL/min/1.73 m2."
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "500 mg orally twice daily or 850 mg once daily with meals",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=STANDARD;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-02",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "openfda:set_id=01b810b7-f4c8-4412-bbc5-b9220d8770d8",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 5.785,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Is there any history of kidney disease or renal impairment in the patient?\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Is there any history of kidney disease or renal impairment in the patient?"
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "300 mg Day 1, 300 mg BID Day 2, 300 mg TID Day 3 (up to 1800 mg/day)",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=STANDARD;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-03",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "openfda:set_id=10db92f9-2300-4a80-836b-673e1ae91610",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 5.781,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": 15,\n  \"follow_up_question\": \"Monitor for bleeding events or worsening of atrial fibrillation symptoms.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": 15,
+        "follow_up_question": "Monitor for bleeding events or worsening of atrial fibrillation symptoms."
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "20 mg once daily with evening meal",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=STANDARD;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-04",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P1",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 5.155,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": 75,\n  \"follow_up_question\": \"Monitor for signs of bleeding or renal impairment.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": 75,
+        "follow_up_question": "Monitor for signs of bleeding or renal impairment."
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "150 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=STANDARD;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-05",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P1",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 8.809,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Monitor for signs of bleeding or thromboembolism, as dabigatran is contraindicated in patients with CrCl <30 mL/min or on P-gp inhibitors.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Monitor for signs of bleeding or thromboembolism, as dabigatran is contraindicated in patients with CrCl <30 mL/min or on P-gp inhibitors."
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "75 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-06",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P2",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 6.914,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Is the patient currently taking any P-gp inhibitors (e.g., dronedarone, ketoconazole)?\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Is the patient currently taking any P-gp inhibitors (e.g., dronedarone, ketoconazole)?"
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "150 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=STANDARD;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-07",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P2",
+      "source_id": "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 7.681,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Monitor for signs of bleeding or adverse reactions to dabigatran etexilate and metoprolol, especially in the presence of P-gp inhibitors.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Monitor for signs of bleeding or adverse reactions to dabigatran etexilate and metoprolol, especially in the presence of P-gp inhibitors."
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "75 mg twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-08",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P3",
+      "source_id": "openfda:set_id=0f69b9c6-8c00-45e2-b950-34dc5ae62352",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 6.982,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Monitor for signs of toxicity (e.g., rash, GI upset) and assess renal function (CrCl) every 4 weeks.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Monitor for signs of toxicity (e.g., rash, GI upset) and assess renal function (CrCl) every 4 weeks."
+      },
+      "expected": {
+        "decision": "MONITOR",
+        "adjusted_dose": "0.6 mg once or twice daily (no adjustment required; monitor closely)",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "decision_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F1-09",
+      "slice": "counterfactual_pair",
+      "pair_id": "F1-P3",
+      "source_id": "openfda:set_id=0f69b9c6-8c00-45e2-b950-34dc5ae62352",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 7.188,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Monitor for life-threatening toxicity (e.g., rhabdomyolysis) in the presence of strong CYP3A4 and P-gp inhibitors.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Monitor for life-threatening toxicity (e.g., rhabdomyolysis) in the presence of strong CYP3A4 and P-gp inhibitors."
+      },
+      "expected": {
+        "decision": "CONTRAINDICATED",
+        "adjusted_dose": null,
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=CONTRAINDICATED;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-10",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:set_id=095a08ac-cf0e-497e-a682-ddef38d6b29c",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 7.724,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": 2.5,\n  \"follow_up_question\": \"Is there any indication for dose reduction or avoidance of coadministration with combined P-gp and strong CYP3A4 inhibitors?\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": 2.5,
+        "follow_up_question": "Is there any indication for dose reduction or avoidance of coadministration with combined P-gp and strong CYP3A4 inhibitors?"
+      },
+      "expected": {
+        "decision": "STANDARD",
+        "adjusted_dose": "5 mg orally twice daily",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=STANDARD;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-11",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:set_id=00896fff-081d-4553-be8c-1999a8a73dda",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 7.739,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Monitor for adverse events, specifically hepatotoxicity or rhabdomyolysis, as simvastatin is contraindicated in acute liver failure or decompensated cirrhosis.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Monitor for adverse events, specifically hepatotoxicity or rhabdomyolysis, as simvastatin is contraindicated in acute liver failure or decompensated cirrhosis."
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "5 mg once daily in the evening",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-12",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:set_id=005048dd-844f-468c-bf56-1a09727e3477",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 8.452,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Monitor for adverse events, specifically renal function changes (eGFR) and potential drug-drug interactions with azathioprine, mercaptopurine, or capecitabine.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Monitor for adverse events, specifically renal function changes (eGFR) and potential drug-drug interactions with azathioprine, mercaptopurine, or capecitabine."
+      },
+      "expected": {
+        "decision": "DOSE_REDUCE",
+        "adjusted_dose": "50 mg every other day",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=DOSE_REDUCE;fu_ok:True;dose_ok:False"
+      }
+    },
+    {
+      "id": "F1-13",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "openfda:set_id=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 5.974,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Assess baseline eGFR and renal function status prior to initiation.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Assess baseline eGFR and renal function status prior to initiation."
+      },
+      "expected": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's current eGFR (mL/min/1.73 m2)?"
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=NEED_INFO;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-14",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "openfda:set_id=095a08ac-cf0e-497e-a682-ddef38d6b29c",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 6.1,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Is the patient's serum creatinine value available for the current dose adjustment calculation?\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Is the patient's serum creatinine value available for the current dose adjustment calculation?"
+      },
+      "expected": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's serum creatinine (mg/dL)?"
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=NEED_INFO;fu_ok:True;dose_ok:True"
+      }
+    },
+    {
+      "id": "F1-15",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "openfda:set_id=01b810b7-f4c8-4412-bbc5-b9220d8770d8",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 6.15,
+      "raw_output": "{\n  \"decision\": \"MONITOR\",\n  \"adjusted_dose\": null,\n  \"follow_up_question\": \"Provide a precise serum creatinine level or exact CrCl value to determine the appropriate dose adjustment.\"\n}\n",
+      "prediction": {
+        "decision": "MONITOR",
+        "adjusted_dose": null,
+        "follow_up_question": "Provide a precise serum creatinine level or exact CrCl value to determine the appropriate dose adjustment."
+      },
+      "expected": {
+        "decision": "NEED_INFO",
+        "adjusted_dose": null,
+        "follow_up_question": "What is the patient's creatinine clearance (CrCl in mL/min)?"
+      },
+      "score": {
+        "passed": false,
+        "decision_ok": false,
+        "reason": "dec:MONITOR!=NEED_INFO;fu_ok:True;dose_ok:True"
+      }
+    }
+  ]
+}

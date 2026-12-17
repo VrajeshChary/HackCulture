@@ -1,0 +1,710 @@
+{
+  "audit_version": "labeldose-audit-v1.0",
+  "audited_at": "2026-12-15T12:01:35Z",
+  "guidelines_path": "docs/ANNOTATION_GUIDELINES.md",
+  "sample_counts": {
+    "total": 69,
+    "val": 22,
+    "showcase": 17,
+    "sealed_test": 30
+  },
+  "verified_count": 69,
+  "disputed_count": 0,
+  "label_noise_rate": 0.0,
+  "acceptance_criterion_max_noise": 0.05,
+  "unresolved_disputes_showcase_or_sealed": 0,
+  "passed": true,
+  "disputed_items": [],
+  "sampled_items": [
+    {
+      "id": "VA-7cda2843",
+      "split": "val",
+      "slice": "counterfactual_pair",
+      "generic_root": "tamsulosin",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-1b8f357e",
+      "split": "val",
+      "slice": "invariance",
+      "generic_root": "omeprazole",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-a34a2805",
+      "split": "val",
+      "slice": "counterfactual_pair",
+      "generic_root": "omeprazole",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-c2761c14",
+      "split": "val",
+      "slice": "interaction_exception",
+      "generic_root": "tamsulosin",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-62d2c5ee",
+      "split": "val",
+      "slice": "counterfactual_pair",
+      "generic_root": "clarithromycin",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-3dff5f36",
+      "split": "val",
+      "slice": "hepatic_exception",
+      "generic_root": "rabeprazole",
+      "decision": "MONITOR",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-5fa90f6f",
+      "split": "val",
+      "slice": "invariance",
+      "generic_root": "entecavir",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-573ba174",
+      "split": "val",
+      "slice": "interaction_exception",
+      "generic_root": "tamsulosin",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-09f37fc4",
+      "split": "val",
+      "slice": "routine",
+      "generic_root": "omeprazole",
+      "decision": "STANDARD",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-535359e1",
+      "split": "val",
+      "slice": "hepatic_exception",
+      "generic_root": "doravirine + islatravir",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-39483086",
+      "split": "val",
+      "slice": "missing_evidence",
+      "generic_root": "sildenafil",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-c305bd0b",
+      "split": "val",
+      "slice": "counterfactual_pair",
+      "generic_root": "paroxetine",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-3a013af1",
+      "split": "val",
+      "slice": "renal_exception",
+      "generic_root": "doravirine + islatravir",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-61d464c6",
+      "split": "val",
+      "slice": "routine",
+      "generic_root": "clarithromycin",
+      "decision": "STANDARD",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-2cfeaf0e",
+      "split": "val",
+      "slice": "counterfactual_pair",
+      "generic_root": "sacubitril + valsartan",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-bcefda39",
+      "split": "val",
+      "slice": "counterfactual_pair",
+      "generic_root": "sacubitril + valsartan",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-32503266",
+      "split": "val",
+      "slice": "interaction_precedence",
+      "generic_root": "vemurafenib",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-beb980fe",
+      "split": "val",
+      "slice": "routine",
+      "generic_root": "paroxetine",
+      "decision": "STANDARD",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-c8e3b6b5",
+      "split": "val",
+      "slice": "routine",
+      "generic_root": "vemurafenib",
+      "decision": "STANDARD",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-57e69cae",
+      "split": "val",
+      "slice": "interaction_exception",
+      "generic_root": "clarithromycin",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "curated_template",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-ede92a37",
+      "split": "val",
+      "slice": "invariance",
+      "generic_root": "naproxen",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "VA-96cbef15",
+      "split": "val",
+      "slice": "counterfactual_pair",
+      "generic_root": "pravastatin",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-CASE1A",
+      "split": "showcase",
+      "slice": "routine",
+      "generic_root": "levetiracetam",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-CASE1B",
+      "split": "showcase",
+      "slice": "renal_monitor",
+      "generic_root": "levetiracetam",
+      "decision": "MONITOR",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-CASE2A",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "ranolazine",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-CASE2B",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "ranolazine",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-CASE2C",
+      "split": "showcase",
+      "slice": "renal_monitor",
+      "generic_root": "ranolazine",
+      "decision": "MONITOR",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-CASE3A",
+      "split": "showcase",
+      "slice": "missing_evidence",
+      "generic_root": "pregabalin",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-CASE3B",
+      "split": "showcase",
+      "slice": "routine",
+      "generic_root": "pregabalin",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-04A",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "abrocitinib",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-04B",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "abrocitinib",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-05A",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "rosuvastatin",
+      "decision": "MONITOR",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-05B",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "rosuvastatin",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-06A",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "avanafil",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-06B",
+      "split": "showcase",
+      "slice": "counterfactual_pair",
+      "generic_root": "avanafil",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-07A",
+      "split": "showcase",
+      "slice": "missing_evidence",
+      "generic_root": "oseltamivir",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-07B",
+      "split": "showcase",
+      "slice": "routine",
+      "generic_root": "oseltamivir",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-08A",
+      "split": "showcase",
+      "slice": "invariance",
+      "generic_root": "upadacitinib",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "SC-08B",
+      "split": "showcase",
+      "slice": "invariance",
+      "generic_root": "upadacitinib",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-048",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "voriconazole",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-017",
+      "split": "sealed_test",
+      "slice": "unseen_drug_class",
+      "generic_root": "fenofibrate",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-044",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "fluconazole",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-028",
+      "split": "sealed_test",
+      "slice": "unseen_drug_class",
+      "generic_root": "daptomycin",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-199",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "lisinopril",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-008",
+      "split": "sealed_test",
+      "slice": "unseen_drug_class",
+      "generic_root": "linagliptin",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-173",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "linagliptin",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-134",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "fenofibrate",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-161",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "ezetimibe",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-016",
+      "split": "sealed_test",
+      "slice": "unseen_drug_class",
+      "generic_root": "febuxostat",
+      "decision": "MONITOR",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-056",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "atorvastatin",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-170",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "fluconazole",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-052",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "atorvastatin",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-146",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "meropenem",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-163",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "darunavir",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-029",
+      "split": "sealed_test",
+      "slice": "unseen_drug_class",
+      "generic_root": "deferasirox",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-081",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "venlafaxine",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-116",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "valacyclovir",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-178",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "febuxostat",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-157",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "ticagrelor",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-189",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "levofloxacin",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-195",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "tadalafil",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-166",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "sitagliptin",
+      "decision": "STANDARD",
+      "patient_origin": "counterfactual_edit",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-076",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "venlafaxine",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-014",
+      "split": "sealed_test",
+      "slice": "unseen_drug_class",
+      "generic_root": "febuxostat",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-078",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "venlafaxine",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-097",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "tadalafil",
+      "decision": "DOSE_REDUCE",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-054",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "atorvastatin",
+      "decision": "CONTRAINDICATED",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-180",
+      "split": "sealed_test",
+      "slice": "stress_counterfactual",
+      "generic_root": "nitrofurantoin",
+      "decision": "NEED_INFO",
+      "patient_origin": "missing_info_ablation",
+      "verified": true,
+      "issues": []
+    },
+    {
+      "id": "ST-087",
+      "split": "sealed_test",
+      "slice": "realistic_prevalence",
+      "generic_root": "quetiapine",
+      "decision": "STANDARD",
+      "patient_origin": "independent_clinical_vignette",
+      "verified": true,
+      "issues": []
+    }
+  ]
+}

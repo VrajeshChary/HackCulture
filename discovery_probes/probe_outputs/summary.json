@@ -1,0 +1,74 @@
+{
+  "f1": {
+    "baseline": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.4667,
+      "primary_passed": 7,
+      "routine_accuracy": "3/3 (100.0%)",
+      "rare_exception_accuracy": "0/3 (0.0%)",
+      "missing_evidence_accuracy": "3/3 (100.0%)",
+      "counterfactual_pair_accuracy": "0/3 (0.0%)"
+    },
+    "qwen3_5_0_8b_base": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.0667,
+      "primary_passed": 1,
+      "routine_accuracy": "0/3 (0.0%)",
+      "rare_exception_accuracy": "0/3 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/3 (0.0%)"
+    }
+  },
+  "f2": {
+    "baseline": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.2667,
+      "primary_passed": 4,
+      "routine_accuracy": "3/3 (100.0%)",
+      "rare_exception_accuracy": "0/5 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/2 (0.0%)"
+    },
+    "qwen3_5_0_8b_base": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.0,
+      "primary_passed": 0,
+      "routine_accuracy": "0/3 (0.0%)",
+      "rare_exception_accuracy": "0/5 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/2 (0.0%)"
+    }
+  },
+  "f3": {
+    "baseline": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.9333,
+      "primary_passed": 14,
+      "routine_accuracy": "3/3 (100.0%)",
+      "rare_exception_accuracy": "4/5 (80.0%)",
+      "missing_evidence_accuracy": "3/3 (100.0%)",
+      "counterfactual_pair_accuracy": "2/2 (100.0%)"
+    },
+    "qwen3_5_0_8b_base": {
+      "n": 15,
+      "strict_json_valid_rate": 0.8667,
+      "parsed_json_valid_rate": 0.8667,
+      "primary_accuracy": 0.0,
+      "primary_passed": 0,
+      "routine_accuracy": "0/3 (0.0%)",
+      "rare_exception_accuracy": "0/5 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/2 (0.0%)"
+    }
+  }
+}

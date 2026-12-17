@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabelDose — FDA Drug Label Dosing Exception Resolver</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#workbench">Skip to clinical workbench</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">LD</div>
+        <div>
+          <h1 class="brand-title">LabelDose</h1>
+          <p class="brand-subtitle">FDA Drug Label Renal, Hepatic &amp; CYP Dosing Exception Resolver</p>
+        </div>
+      </div>
+
+      <div class="provenance-cluster" aria-live="polite">
+        <span id="provenance-pill" class="provenance-pill provenance-replay">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="provenance-label">SAVED REPLAY</span>
+        </span>
+        <span id="checkpoint-pill" class="checkpoint-pill" title="Active checkpoint or baseline version">
+          Loading checkpoint...
+        </span>
+      </div>
+    </div>
+
+    <div id="disclaimer-banner" class="disclaimer-banner" role="note">
+      <div class="container disclaimer-inner">
+        <span class="disclaimer-tag">RESEARCH CDS ONLY</span>
+        <span id="disclaimer-text">
+          Research-only clinical decision-support (CDS) label-auditing output. Not autonomous prescribing; verify all dosing decisions against the complete FDA Prescribing Information and patient clinical record.
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="workbench" class="container main-layout" role="main">
+    <!-- Story Navigation Bar -->
+    <section class="story-bar panel" aria-label="Signature 3-case story selector">
+      <div class="story-bar-top">
+        <div class="story-pills" role="group" aria-label="Signature showcase cases">
+          <button type="button" class="story-pill active" data-case="case1" id="pill-case1">
+            Case 1: Routine
+          </button>
+          <button type="button" class="story-pill" data-case="case2" id="pill-case2">
+            Case 2: Fact Reversal
+          </button>
+          <button type="button" class="story-pill" data-case="case3" id="pill-case3">
+            Case 3: Missing Evidence
+          </button>
+          <button type="button" class="story-pill" data-case="custom" id="pill-custom">
+            Custom SPL
+          </button>
+          <button type="button" class="story-pill story-pill-reset" id="btn-reset">
+            Reset
+          </button>
+        </div>
+
+        <div class="mode-controls">
+          <label for="mode-select" class="sr-only">Inference Mode</label>
+          <select id="mode-select" class="compact-select" aria-label="Inference mode">
+            <option value="auto" selected>Mode: Auto (Live / Replay / Fallback)</option>
+            <option value="replay">Mode: Saved Replay Only</option>
+            <option value="live">Mode: Live GPU Required</option>
+          </select>
+
+          <label for="showcase-item-select" class="sr-only">All 17 Showcase Rows</label>
+          <select id="showcase-item-select" class="compact-select" aria-label="Select any of 17 showcase rows">
+            <option value="">All 17 Showcase Cases...</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="story-subbar" class="story-subbar">
+        <p id="story-summary" class="story-summary">
+          Loading signature clinical narrative...
+        </p>
+        <div id="variant-pills" class="variant-pills" role="group" aria-label="Case variants"></div>
+      </div>
+    </section>
+
+    <!-- Primary Two-Column Workbench -->
+    <div class="workbench-grid">
+      <!-- Left Column: Input & Editable Decisive Fact Controls -->
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="panel-header">
+          <h2 id="input-heading" class="panel-title">Patient Snapshot &amp; FDA SPL Excerpt</h2>
+          <span id="active-case-badge" class="meta-chip">SC-CASE1A</span>
+        </div>
+
+        <!-- Editable Decisive Fact Controls -->
+        <div class="fact-controls" role="region" aria-label="Editable decisive clinical facts">
+          <div class="fact-controls-header">
+            <span class="fact-title">Editable Decisive Facts</span>
+            <span class="fact-hint">Edits update patient snapshot &amp; re-run comparison</span>
+          </div>
+
+          <div class="fact-grid">
+            <div class="fact-field">
+              <label for="fact-renal-input" class="field-label">CrCl / eGFR (mL/min)</label>
+              <div class="renal-input-row">
+                <input
+                  type="number"
+                  id="fact-renal-input"
+                  min="0"
+                  max="200"
+                  step="1"
+                  placeholder="e.g. 52"
+                  class="text-input"
+                />
+                <button type="button" id="apply-renal-btn" class="btn-secondary">Apply</button>
+              </div>
+            </div>
+
+            <div class="fact-field">
+              <label for="fact-comed-select" class="field-label">CYP3A4 / P-gp Co-med</label>
+              <select id="fact-comed-select" class="text-input">
+                <option value="none">None (no CYP/P-gp inhibitor)</option>
+                <option value="diltiazem">diltiazem (moderate CYP3A4 inhibitor)</option>
+                <option value="clarithromycin">clarithromycin (strong CYP3A4/P-gp inhibitor)</option>
+              </select>
+            </div>
+
+            <div class="fact-field">
+              <label for="fact-hepatic-select" class="field-label">Hepatic Status</label>
+              <select id="fact-hepatic-select" class="text-input">
+                <option value="normal">No cirrhosis (normal hepatic)</option>
+                <option value="cirrhosis">Documented liver cirrhosis</option>
+              </select>
+            </div>
+
+            <div class="fact-field fact-field-action">
+              <span class="field-label">Abstention Test</span>
+              <button type="button" id="clear-lab-btn" class="btn-warning">
+                Clear decisive lab to missing
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raw Editable Inputs -->
+        <form id="analyze-form" class="analyze-form" novalidate>
+          <div class="form-group">
+            <div class="label-row">
+              <label for="drug-name-input" class="field-label">Drug Name</label>
+              <span id="drug-count" class="char-counter">0 / 200</span>
+            </div>
+            <input
+              type="text"
+              id="drug-name-input"
+              maxlength="200"
+              required
+              class="text-input"
+              placeholder="e.g., ranolazine"
+            />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="patient-snapshot-input" class="field-label">Patient Clinical Snapshot</label>
+              <span id="patient-count" class="char-counter">0 / 2000</span>
+            </div>
+            <textarea
+              id="patient-snapshot-input"
+              rows="4"
+              maxlength="2000"
+              required
+              class="text-area"
+              placeholder="Age, indication, CrCl/eGFR, hepatic status, co-medications..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="spl-excerpt-input" class="field-label">FDA SPL Excerpt (CC0 / DailyMed)</label>
+              <span id="spl-count" class="char-counter">0 / 8000</span>
+            </div>
+            <textarea
+              id="spl-excerpt-input"
+              rows="7"
+              maxlength="8000"
+              required
+              class="text-area mono-area"
+              placeholder="Paste FDA Dosage & Administration / Renal / Hepatic / Drug Interactions text..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" id="compare-base-checkbox" checked />
+              <span>Compare Base Qwen3.5-0.8B</span>
+            </label>
+            <button type="submit" id="analyze-btn" class="btn-primary">
+              Analyze Dosing Rules
+            </button>
+          </div>
+        </form>
+
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+      </section>
+
+      <!-- Right Column: Side-by-Side Comparison & Evidence Span Inspector -->
+      <section class="results-column" aria-labelledby="results-heading">
+        <div class="panel impact-panel" aria-live="polite">
+          <div class="panel-header">
+            <h2 id="results-heading" class="panel-title">Side-by-Side Clinical Comparison</h2>
+            <div class="impact-actions">
+              <span id="decision-changed-badge" class="delta-badge hidden">Decision Changed</span>
+              <button type="button" id="copy-output-btn" class="btn-secondary btn-sm">
+                Copy JSON
+              </button>
+            </div>
+          </div>
+
+          <p id="impact-summary" class="impact-summary">
+            Run an analysis or choose a showcase case to compare LabelDose, Base Qwen3.5-0.8B, and Rule Baseline.
+          </p>
+
+          <div id="gold-reference-row" class="gold-reference-row hidden">
+            <span class="gold-label">Curated Gold Reference:</span>
+            <span id="gold-decision-pill" class="decision-pill">STANDARD</span>
+            <span id="gold-dose-text" class="gold-dose"></span>
+          </div>
+
+          <!-- Comparison Cards -->
+          <div class="cards-grid">
+            <!-- LabelDose Card -->
+            <article class="result-card result-card-primary" id="card-adapted" aria-label="LabelDose output">
+              <div class="card-top">
+                <div>
+                  <h3 class="card-title">LabelDose</h3>
+                  <p class="card-subtitle">Adapted + Guardrails</p>
+                </div>
+                <span id="adapted-decision-pill" class="decision-pill">—</span>
+              </div>
+
+              <div class="card-body">
+                <div class="kv-block">
+                  <span class="kv-label">Recommended / Adjusted Dose</span>
+                  <p id="adapted-dose" class="kv-value">—</p>
+                </div>
+                <div class="kv-block hidden" id="adapted-followup-block">
+                  <span class="kv-label">Follow-up Question</span>
+                  <p id="adapted-followup" class="followup-callout">—</p>
+                </div>
+                <div class="kv-block">
+                  <span class="kv-label">Guardrails &amp; Grounding</span>
+                  <div id="adapted-flags" class="flags-row"></div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <span id="adapted-mode-tag" class="mode-tag">—</span>
+                <span id="adapted-latency" class="latency-tag">— ms</span>
+              </div>
+            </article>
+
+            <!-- Base Model Card -->
+            <article class="result-card" id="card-base" aria-label="Base Qwen3.5-0.8B output">
+              <div class="card-top">
+                <div>
+                  <h3 class="card-title">Base Qwen3.5-0.8B</h3>
+                  <p class="card-subtitle">Well-Prompted 3-Shot</p>
+                </div>
+                <span id="base-decision-pill" class="decision-pill">—</span>
+              </div>
+
+              <div class="card-body">
+                <div class="kv-block">
+                  <span class="kv-label">Recommended / Adjusted Dose</span>
+                  <p id="base-dose" class="kv-value">—</p>
+                </div>
+                <div class="kv-block hidden" id="base-followup-block">
+                  <span class="kv-label">Follow-up Question</span>
+                  <p id="base-followup" class="followup-callout">—</p>
+                </div>
+                <div class="kv-block">
+                  <span class="kv-label">Guardrails &amp; Grounding</span>
+                  <div id="base-flags" class="flags-row"></div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <span id="base-mode-tag" class="mode-tag">—</span>
+                <span id="base-latency" class="latency-tag">— ms</span>
+              </div>
+            </article>
+
+            <!-- Rule Baseline Card -->
+            <article class="result-card" id="card-rule" aria-label="Rule Baseline output">
+              <div class="card-top">
+                <div>
+                  <h3 class="card-title">Rule Baseline</h3>
+                  <p class="card-subtitle">Regex &amp; Cutoffs</p>
+                </div>
+                <span id="rule-decision-pill" class="decision-pill">—</span>
+              </div>
+
+              <div class="card-body">
+                <div class="kv-block">
+                  <span class="kv-label">Recommended / Adjusted Dose</span>
+                  <p id="rule-dose" class="kv-value">—</p>
+                </div>
+                <div class="kv-block hidden" id="rule-followup-block">
+                  <span class="kv-label">Follow-up Question</span>
+                  <p id="rule-followup" class="followup-callout">—</p>
+                </div>
+                <div class="kv-block">
+                  <span class="kv-label">Guardrails &amp; Grounding</span>
+                  <div id="rule-flags" class="flags-row"></div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <span id="rule-mode-tag" class="mode-tag">rule_baseline</span>
+                <span id="rule-latency" class="latency-tag">— ms</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Evidence Span Inspector -->
+        <section class="panel evidence-panel" aria-labelledby="evidence-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="evidence-heading" class="panel-title">Evidence Span Inspector</h2>
+              <p class="panel-caption">Exact character offset highlighting inside the FDA SPL excerpt</p>
+            </div>
+            <div class="span-tabs" role="tablist" aria-label="Inspect model evidence span">
+              <button type="button" class="span-tab active" role="tab" aria-selected="true" data-span-source="adapted">
+                LabelDose
+              </button>
+              <button type="button" class="span-tab" role="tab" aria-selected="false" data-span-source="base">
+                Base Model
+              </button>
+              <button type="button" class="span-tab" role="tab" aria-selected="false" data-span-source="rule_baseline">
+                Rule Baseline
+              </button>
+            </div>
+          </div>
+
+          <div class="span-meta-bar">
+            <span id="span-status-pill" class="meta-chip">Grounded: —</span>
+            <span id="span-offset-pill" class="meta-chip">Offsets: —</span>
+          </div>
+
+          <blockquote id="selected-span-quote" class="selected-span-quote">
+            —
+          </blockquote>
+
+          <div id="highlighted-spl-container" class="highlighted-spl" tabindex="0" aria-label="FDA SPL excerpt with highlighted verbatim evidence span">
+            —
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <!-- Benchmark & Limitations Section -->
+    <section class="panel benchmark-panel" aria-labelledby="benchmark-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="benchmark-heading" class="panel-title">4-Condition Benchmark &amp; Known Limitations</h2>
+          <p id="benchmark-subtitle" class="panel-caption">
+            Loading metrics from results/benchmark_results.json...
+          </p>
+        </div>
+        <span id="sealed-status-pill" class="meta-chip">—</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="benchmark-table" id="benchmark-table">
+          <thead>
+            <tr>
+              <th scope="col">Condition</th>
+              <th scope="col">Decision Exact Match (95% CI)</th>
+              <th scope="col">Dose Match</th>
+              <th scope="col">Flip Pair Acc</th>
+              <th scope="col">Invariance Pair</th>
+              <th scope="col">NEED_INFO F1</th>
+              <th scope="col">Grounded Span</th>
+              <th scope="col">False Reassurance</th>
+            </tr>
+          </thead>
+          <tbody id="benchmark-tbody">
+            <tr><td colspan="8">Loading benchmark metrics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="benchmark-lower-grid">
+        <div class="subpanel">
+          <h3 class="subpanel-title">Paired Deltas (+pp) &amp; Wins / Ties / Regressions</h3>
+          <div id="paired-comparisons-box" class="paired-box">Loading...</div>
+        </div>
+        <div class="subpanel">
+          <h3 class="subpanel-title">Known Limitations &amp; Edge-Case Audit</h3>
+          <ul id="limitations-list" class="limitations-list">
+            <li>Loading limitations...</li>
+          </ul>
+          <div id="edge-case-summary" class="edge-case-summary"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span>LabelDose &middot; OpenFDA CC0 / DailyMed Public Domain SPLs &middot; Base: Qwen/Qwen3.5-0.8B (Apache-2.0)</span>
+      <span id="footer-request-id">Request ID: —</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-17T13:51:28Z",
+  "cloud_training_status": "estimate_completed",
+  "base_model_id": "Qwen/Qwen3.5-2B",
+  "base_model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "available_models": [
+    "google/gemma-3-4b-pt",
+    "google/gemma-4-31B-it",
+    "google/gemma-4-31B-it-VLM",
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "meta-llama/Llama-3.3-70B-Instruct-Reference",
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+    "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+    "Qwen/Qwen3-4B-Base",
+    "Qwen/Qwen3.5-122B-A10B",
+    "Qwen/Qwen3.5-2B",
+    "Qwen/Qwen3.5-4B",
+    "Qwen/Qwen3.5-9B",
+    "Qwen/Qwen3.6-27B",
+    "Qwen/Qwen3.6-35B-A3B"
+  ],
+  "existing_runs_count": 1,
+  "dataset_preparation": {
+    "train_sft_path": "D:\\Hacksmiths United\\HackCulture\\checkpoints\\staging\\train_sft.jsonl",
+    "val_sft_path": "D:\\Hacksmiths United\\HackCulture\\checkpoints\\staging\\val_sft.jsonl",
+    "train_row_count": 1459,
+    "val_row_count": 342
+  },
+  "cloud_run": {
+    "train_raw_id": "ab4c1573-4a79-4e42-a109-5ffb9b26855c",
+    "train_adapt_src_id": "d7e3afe0-8ace-49cd-8dc4-16708d4216d6",
+    "adapt_estimate": {
+      "run_id": null,
+      "dataset_id": null,
+      "estimated_minutes": 29.0,
+      "estimated_credits_consumed": 15.0,
+      "estimate": true,
+      "blueprint": "Preserve exact clinical dosing numbers, renal/hepatic thresholds (CrCl, eGFR, Child-Pugh), CYP/P-gp drug interaction contraindications, strict JSON schema (decision, adjusted_dose, follow_up_question, verbatim_evidence_span), and exact verbatim_evidence_span substrings copied character-for-character from the FDA SPL Excerpt. Never paraphrase numeric thresholds, never alter decision labels, and never add prose outside the JSON object.",
+      "multimodal_pricing_applied": false,
+      "credit_multiplier": null,
+      "estimatedMinutes": 29,
+      "estimatedCreditsConsumed": 15,
+      "multimodalPricingApplied": false
+    }
+  },
+  "visualize_checklist": [
+    {
+      "item_id": "viz_1_adapted_dataset",
+      "title": "Adaption Visualize: Adapted Dataset Quality & Row Comparison",
+      "target_id": "d7e3afe0-8ace-49cd-8dc4-16708d4216d6",
+      "captured": false,
+      "evidence_path": "artifacts/visualize_adapted_dataset.png",
+      "instructions": "Open Adaption web app -> Datasets -> select adapted dataset -> open Visualize tab. Capture before/after quality grade, evaluation metrics, and side-by-side row diff showing preserved numeric thresholds and verbatim_evidence_span."
+    },
+    {
+      "item_id": "viz_2_raw_vs_adapt_rows",
+      "title": "Adaption Visualize: Row Pattern Inspection (Drug Interaction / NEED_INFO)",
+      "target_id": "ab4c1573-4a79-4e42-a109-5ffb9b26855c",
+      "captured": false,
+      "evidence_path": "artifacts/visualize_row_patterns.png",
+      "instructions": "In Visualize, inspect clustered failure/pattern views across renal, hepatic, CYP3A4/P-gp, and NEED_INFO slices; capture screenshot linking cluster summary to exact training rows."
+    },
+    {
+      "item_id": "viz_3_autoscientist_iterations",
+      "title": "Adaption AutoScientist: Iteration Win-Rate Progression & Export",
+      "target_id": "<autoscientist_run_id>",
+      "captured": false,
+      "evidence_path": "artifacts/visualize_autoscientist_run.png",
+      "instructions": "Open AutoScientist -> select run -> capture iteration progression (best_win_rate, selected hyperparams, and downloadable .tgz confirmation)."
+    }
+  ]
+}

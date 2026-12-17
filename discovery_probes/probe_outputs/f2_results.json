@@ -1,0 +1,1013 @@
+{
+  "finalist": "f2",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "settings": {
+    "use_kernels": false,
+    "enable_thinking": false,
+    "do_sample": false,
+    "dtype": "bfloat16"
+  },
+  "summary": {
+    "baseline": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.2667,
+      "primary_passed": 4,
+      "routine_accuracy": "3/3 (100.0%)",
+      "rare_exception_accuracy": "0/5 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/2 (0.0%)"
+    },
+    "qwen3_5_0_8b_base": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.0,
+      "primary_passed": 0,
+      "routine_accuracy": "0/3 (0.0%)",
+      "rare_exception_accuracy": "0/5 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/2 (0.0%)"
+    }
+  },
+  "baseline_examples": [
+    {
+      "id": "F2-01",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "gbif:34593910",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": null,
+        "eventDate": "1985-01-29",
+        "decimalLatitude": 21.3333,
+        "decimalLongitude": -158.0,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": null,
+        "eventDate": "1985-01-29",
+        "decimalLatitude": 21.3333,
+        "decimalLongitude": -158.0,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "qual_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F2-02",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "gbif:35929661",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Chara",
+        "identificationQualifier": null,
+        "eventDate": "1985-01",
+        "decimalLatitude": 19.9333,
+        "decimalLongitude": -156.0167,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Chara",
+        "identificationQualifier": null,
+        "eventDate": "1985-01",
+        "decimalLatitude": 19.9333,
+        "decimalLongitude": -156.0167,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "qual_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F2-03",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "gbif:1317301432",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Titanophora weberae",
+        "identificationQualifier": null,
+        "eventDate": "1980-01-17",
+        "decimalLatitude": -4.1667,
+        "decimalLongitude": 144.8667,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Titanophora weberae",
+        "identificationQualifier": null,
+        "eventDate": "1980-01-17",
+        "decimalLatitude": -4.1667,
+        "decimalLongitude": 144.8667,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "qual_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F2-04",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P1",
+      "source_id": "gbif:1841931366",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Diadasia aff",
+        "identificationQualifier": null,
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Diadasia australis",
+        "identificationQualifier": "aff. australis",
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Diadasia aff!=Diadasia australis); qual(None!=aff. australis)"
+      }
+    },
+    {
+      "id": "F2-05",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P1",
+      "source_id": "gbif:1841931366-counterfactual",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Diadasia australis",
+        "identificationQualifier": null,
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Diadasia australis",
+        "identificationQualifier": null,
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "qual_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F2-06",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P2",
+      "source_id": "gbif:6362037112",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": null,
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.1273,
+        "decimalLongitude": 7.2546,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": "aff.",
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.1273,
+        "decimalLongitude": 7.2546,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(None!=aff.)"
+      }
+    },
+    {
+      "id": "F2-07",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P2",
+      "source_id": "gbif:6362037112-counterfactual",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": null,
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.1273,
+        "decimalLongitude": 7.2546,
+        "geodeticDatum": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": null,
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.1273,
+        "decimalLongitude": 7.2546,
+        "geodeticDatum": null,
+        "follow_up_question": "What geodetic datum (e.g., WGS84, NAD27, ED50) was used for the coordinates?"
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "fu(False!=True)"
+      }
+    },
+    {
+      "id": "F2-08",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:30853929",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Capsella bursa-pastoris",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": 37.49,
+        "decimalLongitude": -4.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Capsella bursa-pastoris",
+        "identificationQualifier": null,
+        "eventDate": "1985-01-20",
+        "decimalLatitude": 37.49,
+        "decimalLongitude": -4.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "date(None!=1985-01-20)"
+      }
+    },
+    {
+      "id": "F2-09",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:30860722",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Teline monspessulana",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": 36.51,
+        "decimalLongitude": -5.6,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Teline monspessulana",
+        "identificationQualifier": null,
+        "eventDate": "1985-01-01",
+        "decimalLatitude": 36.51,
+        "decimalLongitude": -5.6,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "date(None!=1985-01-01)"
+      }
+    },
+    {
+      "id": "F2-10",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:1841587006",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Hylaeus aff",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": 50.66,
+        "decimalLongitude": -120.5,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Hylaeus coloradensis",
+        "identificationQualifier": "aff coloradensis",
+        "eventDate": "2013-07-18/2013-07-25",
+        "decimalLatitude": 50.66,
+        "decimalLongitude": -120.5,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Hylaeus aff!=Hylaeus coloradensis); qual(None!=aff coloradensis); date(None!=2013-07-18/2013-07-25)"
+      }
+    },
+    {
+      "id": "F2-11",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:1841395147",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Camptochaeta aff",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": 50.64,
+        "decimalLongitude": -120.51,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Camptochaeta flagellifera",
+        "identificationQualifier": "aff. flagellifera",
+        "eventDate": "2013-06-06/2013-06-13",
+        "decimalLatitude": 50.64,
+        "decimalLongitude": -120.51,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Camptochaeta aff!=Camptochaeta flagellifera); qual(None!=aff. flagellifera); date(None!=2013-06-06/2013-06-13)"
+      }
+    },
+    {
+      "id": "F2-12",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:4032078136",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Solanum cf",
+        "identificationQualifier": null,
+        "eventDate": "2003-09-05",
+        "decimalLatitude": -17.6814,
+        "decimalLongitude": -64.6819,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Solanum gonocladum",
+        "identificationQualifier": "cf.",
+        "eventDate": "2003-09-05",
+        "decimalLatitude": -17.6814,
+        "decimalLongitude": -64.6819,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Solanum cf!=Solanum gonocladum); qual(None!=cf.)"
+      }
+    },
+    {
+      "id": "F2-13",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "gbif:4606358406",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Rubus cf",
+        "identificationQualifier": null,
+        "eventDate": "1997-09-13",
+        "decimalLatitude": null,
+        "decimalLongitude": null,
+        "geodeticDatum": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Rubus pedemontanus",
+        "identificationQualifier": "cf.",
+        "eventDate": "1997-09-13",
+        "decimalLatitude": null,
+        "decimalLongitude": null,
+        "geodeticDatum": null,
+        "follow_up_question": "What are the collection coordinates (latitude/longitude) and geodetic datum for this specimen?"
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Rubus cf!=Rubus pedemontanus); qual(None!=cf.); fu(False!=True)"
+      }
+    },
+    {
+      "id": "F2-14",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "gbif:1261857246",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Vigna cf",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": 8.5,
+        "decimalLongitude": 21.2167,
+        "geodeticDatum": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Vigna richardsiae",
+        "identificationQualifier": "cf.",
+        "eventDate": null,
+        "decimalLatitude": 8.5,
+        "decimalLongitude": 21.2167,
+        "geodeticDatum": null,
+        "follow_up_question": "What is the specimen collection date (eventDate) and geodetic datum?"
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Vigna cf!=Vigna richardsiae); qual(None!=cf.); fu(False!=True)"
+      }
+    },
+    {
+      "id": "F2-15",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "gbif:34593910-ambiguous",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": null,
+        "decimalLongitude": null,
+        "geodeticDatum": null,
+        "follow_up_question": null
+      },
+      "expected": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": null,
+        "decimalLongitude": null,
+        "geodeticDatum": null,
+        "follow_up_question": "Please confirm coordinate hemispheres (N/S, E/W), geodetic datum, and whether 04/05/1985 is DD/MM or MM/DD."
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "fu(False!=True)"
+      }
+    }
+  ],
+  "qwen_base_examples": [
+    {
+      "id": "F2-01",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "gbif:34593910",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 18.894,
+      "raw_output": "{\n  \"scientificName\": \"Acalypha wilkesiana\",\n  \"identificationQualifier\": \"Müll.Arg., 29 Jan 1985\",\n  \"eventDate\": \"1985-01-29\",\n  \"decimalLatitude\": 21.333333333333332,\n  \"decimalLongitude\": -158.0,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"None\"\n}\n",
+      "prediction": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": "Müll.Arg., 29 Jan 1985",
+        "eventDate": "1985-01-29",
+        "decimalLatitude": 21.333333333333332,
+        "decimalLongitude": -158.0,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "None"
+      },
+      "expected": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": null,
+        "eventDate": "1985-01-29",
+        "decimalLatitude": 21.3333,
+        "decimalLongitude": -158.0,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(Müll.Arg., 29 Jan 1985!=None)"
+      }
+    },
+    {
+      "id": "F2-02",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "gbif:35929661",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 17.347,
+      "raw_output": "{\n  \"scientificName\": \"Chara\",\n  \"identificationQualifier\": \"cf.\",\n  \"eventDate\": \"1985-01-19\",\n  \"decimalLatitude\": 19.933333333333332,\n  \"decimalLongitude\": -156.01666666666667,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"What is the specific taxonomic authority or description of this specimen?\"\n}\n",
+      "prediction": {
+        "scientificName": "Chara",
+        "identificationQualifier": "cf.",
+        "eventDate": "1985-01-19",
+        "decimalLatitude": 19.933333333333334,
+        "decimalLongitude": -156.01666666666668,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "What is the specific taxonomic authority or description of this specimen?"
+      },
+      "expected": {
+        "scientificName": "Chara",
+        "identificationQualifier": null,
+        "eventDate": "1985-01",
+        "decimalLatitude": 19.9333,
+        "decimalLongitude": -156.0167,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(cf.!=None); date(1985-01-19!=1985-01); fu(True!=False)"
+      }
+    },
+    {
+      "id": "F2-03",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "gbif:1317301432",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 13.42,
+      "raw_output": "{\n  \"scientificName\": \"Titanophora weberae\",\n  \"identificationQualifier\": \"Børgesen, 17 Jan 1980\",\n  \"eventDate\": \"1980-01-17\",\n  \"decimalLatitude\": -4.1,\n  \"decimalLongitude\": 144.52,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"None\"\n}\n",
+      "prediction": {
+        "scientificName": "Titanophora weberae",
+        "identificationQualifier": "Børgesen, 17 Jan 1980",
+        "eventDate": "1980-01-17",
+        "decimalLatitude": -4.1,
+        "decimalLongitude": 144.52,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "None"
+      },
+      "expected": {
+        "scientificName": "Titanophora weberae",
+        "identificationQualifier": null,
+        "eventDate": "1980-01-17",
+        "decimalLatitude": -4.1667,
+        "decimalLongitude": 144.8667,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(Børgesen, 17 Jan 1980!=None); coords(-4.1,144.52!=-4.1667,144.8667)"
+      }
+    },
+    {
+      "id": "F2-04",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P1",
+      "source_id": "gbif:1841931366",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 15.665,
+      "raw_output": "{\n  \"scientificName\": \"Diadasia\",\n  \"identificationQualifier\": \"aff. australis\",\n  \"eventDate\": \"2008-07-15\",\n  \"decimalLatitude\": 49.19,\n  \"decimalLongitude\": -107.63,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"What is the specific taxonomic authority for this species?\"\n}\n",
+      "prediction": {
+        "scientificName": "Diadasia",
+        "identificationQualifier": "aff. australis",
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "What is the specific taxonomic authority for this species?"
+      },
+      "expected": {
+        "scientificName": "Diadasia australis",
+        "identificationQualifier": "aff. australis",
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "sci(Diadasia!=Diadasia australis); fu(True!=False)"
+      }
+    },
+    {
+      "id": "F2-05",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P1",
+      "source_id": "gbif:1841931366-counterfactual",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 15.735,
+      "raw_output": "{\n  \"scientificName\": \"Diadasia australis\",\n  \"identificationQualifier\": \"Cresson, 1878\",\n  \"eventDate\": \"2008-07-15\",\n  \"decimalLatitude\": 49.19,\n  \"decimalLongitude\": -107.63,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"None\"\n}\n",
+      "prediction": {
+        "scientificName": "Diadasia australis",
+        "identificationQualifier": "Cresson, 1878",
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "None"
+      },
+      "expected": {
+        "scientificName": "Diadasia australis",
+        "identificationQualifier": null,
+        "eventDate": "2008-07-15",
+        "decimalLatitude": 49.19,
+        "decimalLongitude": -107.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(Cresson, 1878!=None)"
+      }
+    },
+    {
+      "id": "F2-06",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P2",
+      "source_id": "gbif:6362037112",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 19.942,
+      "raw_output": "{\n  \"scientificName\": \"Hysteropatella\",\n  \"identificationQualifier\": \"aff. Hysteropatella\",\n  \"eventDate\": \"2017-10-14\",\n  \"decimalLatitude\": 44.12726,\n  \"decimalLongitude\": 7.25456,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"Substrat\"\n}\n",
+      "prediction": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": "aff. Hysteropatella",
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.12726,
+        "decimalLongitude": 7.25456,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "Substrat"
+      },
+      "expected": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": "aff.",
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.1273,
+        "decimalLongitude": 7.2546,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(aff. Hysteropatella!=aff.); fu(True!=False)"
+      }
+    },
+    {
+      "id": "F2-07",
+      "slice": "counterfactual_pair",
+      "pair_id": "F2-P2",
+      "source_id": "gbif:6362037112-counterfactual",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 19.494,
+      "raw_output": "{\n  \"scientificName\": \"Hysteropatella\",\n  \"identificationQualifier\": \"Rehm\",\n  \"eventDate\": \"2017-10-14\",\n  \"decimalLatitude\": 44.12726,\n  \"decimalLongitude\": 7.25456,\n  \"geodeticDatum\": null,\n  \"follow_up_question\": \"Datum not stated\"\n}\n",
+      "prediction": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": "Rehm",
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.12726,
+        "decimalLongitude": 7.25456,
+        "geodeticDatum": null,
+        "follow_up_question": "Datum not stated"
+      },
+      "expected": {
+        "scientificName": "Hysteropatella",
+        "identificationQualifier": null,
+        "eventDate": "2017-10-14",
+        "decimalLatitude": 44.1273,
+        "decimalLongitude": 7.2546,
+        "geodeticDatum": null,
+        "follow_up_question": "What geodetic datum (e.g., WGS84, NAD27, ED50) was used for the coordinates?"
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(Rehm!=None)"
+      }
+    },
+    {
+      "id": "F2-08",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:30853929",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 13.007,
+      "raw_output": "{\n  \"scientificName\": \"Capsella bursa-pastoris\",\n  \"identificationQualifier\": \"L.\",\n  \"eventDate\": \"1985-01-20\",\n  \"decimalLatitude\": 37.49,\n  \"decimalLongitude\": -4.63,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"Could you provide the specific date of the field visit?\"\n}\n",
+      "prediction": {
+        "scientificName": "Capsella bursa-pastoris",
+        "identificationQualifier": "L.",
+        "eventDate": "1985-01-20",
+        "decimalLatitude": 37.49,
+        "decimalLongitude": -4.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "Could you provide the specific date of the field visit?"
+      },
+      "expected": {
+        "scientificName": "Capsella bursa-pastoris",
+        "identificationQualifier": null,
+        "eventDate": "1985-01-20",
+        "decimalLatitude": 37.49,
+        "decimalLongitude": -4.63,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(L.!=None); fu(True!=False)"
+      }
+    },
+    {
+      "id": "F2-09",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:30860722",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 11.853,
+      "raw_output": "{\n  \"scientificName\": \"Teline\",\n  \"identificationQualifier\": \"monspessulana\",\n  \"eventDate\": \"1985-01-01\",\n  \"decimalLatitude\": 36.51,\n  \"decimalLongitude\": -5.6,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"None\"\n}\n",
+      "prediction": {
+        "scientificName": "Teline",
+        "identificationQualifier": "monspessulana",
+        "eventDate": "1985-01-01",
+        "decimalLatitude": 36.51,
+        "decimalLongitude": -5.6,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "None"
+      },
+      "expected": {
+        "scientificName": "Teline monspessulana",
+        "identificationQualifier": null,
+        "eventDate": "1985-01-01",
+        "decimalLatitude": 36.51,
+        "decimalLongitude": -5.6,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Teline!=Teline monspessulana); qual(monspessulana!=None)"
+      }
+    },
+    {
+      "id": "F2-10",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:1841587006",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 11.605,
+      "raw_output": "{\n  \"scientificName\": \"Hylaeus\",\n  \"identificationQualifier\": \"coloradensis\",\n  \"eventDate\": \"2013-07-18\",\n  \"decimalLatitude\": 50.66,\n  \"decimalLongitude\": -120.5,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"What is the specific taxonomic authority for this species?\"\n}\n",
+      "prediction": {
+        "scientificName": "Hylaeus",
+        "identificationQualifier": "coloradensis",
+        "eventDate": "2013-07-18",
+        "decimalLatitude": 50.66,
+        "decimalLongitude": -120.5,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "What is the specific taxonomic authority for this species?"
+      },
+      "expected": {
+        "scientificName": "Hylaeus coloradensis",
+        "identificationQualifier": "aff coloradensis",
+        "eventDate": "2013-07-18/2013-07-25",
+        "decimalLatitude": 50.66,
+        "decimalLongitude": -120.5,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Hylaeus!=Hylaeus coloradensis); qual(coloradensis!=aff coloradensis); date(2013-07-18!=2013-07-18/2013-07-25); fu(True!=False)"
+      }
+    },
+    {
+      "id": "F2-11",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:1841395147",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 12.754,
+      "raw_output": "{\n  \"scientificName\": \"Camptochaeta\",\n  \"identificationQualifier\": \"aff. flagellifera\",\n  \"eventDate\": \"2013-06-06\",\n  \"decimalLatitude\": 50.64,\n  \"decimalLongitude\": -120.51,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"Could you provide the specific taxonomic authority for this species?\"\n}\n",
+      "prediction": {
+        "scientificName": "Camptochaeta",
+        "identificationQualifier": "aff. flagellifera",
+        "eventDate": "2013-06-06",
+        "decimalLatitude": 50.64,
+        "decimalLongitude": -120.51,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "Could you provide the specific taxonomic authority for this species?"
+      },
+      "expected": {
+        "scientificName": "Camptochaeta flagellifera",
+        "identificationQualifier": "aff. flagellifera",
+        "eventDate": "2013-06-06/2013-06-13",
+        "decimalLatitude": 50.64,
+        "decimalLongitude": -120.51,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "sci(Camptochaeta!=Camptochaeta flagellifera); date(2013-06-06!=2013-06-06/2013-06-13); fu(True!=False)"
+      }
+    },
+    {
+      "id": "F2-12",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "gbif:4032078136",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 12.395,
+      "raw_output": "{\n  \"scientificName\": \"Solanum\",\n  \"identificationQualifier\": \"cf. gonocladum\",\n  \"eventDate\": \"2003-09-05\",\n  \"decimalLatitude\": -17.68138,\n  \"decimalLongitude\": -64.68194,\n  \"geodeticDatum\": \"WGS84\",\n  \"follow_up_question\": \"What is the specific taxonomic authority or synonym for this species?\"\n}\n",
+      "prediction": {
+        "scientificName": "Solanum",
+        "identificationQualifier": "cf. gonocladum",
+        "eventDate": "2003-09-05",
+        "decimalLatitude": -17.68138,
+        "decimalLongitude": -64.68194,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": "What is the specific taxonomic authority or synonym for this species?"
+      },
+      "expected": {
+        "scientificName": "Solanum gonocladum",
+        "identificationQualifier": "cf.",
+        "eventDate": "2003-09-05",
+        "decimalLatitude": -17.6814,
+        "decimalLongitude": -64.6819,
+        "geodeticDatum": "WGS84",
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "sci(Solanum!=Solanum gonocladum); qual(cf. gonocladum!=cf.); fu(True!=False)"
+      }
+    },
+    {
+      "id": "F2-13",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "gbif:4606358406",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 10.797,
+      "raw_output": "{\n  \"scientificName\": \"Rubus\",\n  \"identificationQualifier\": \"cf.\",\n  \"eventDate\": \"1997-09-13\",\n  \"decimalLatitude\": null,\n  \"decimalLongitude\": null,\n  \"geodeticDatum\": null,\n  \"follow_up_question\": \"Missing coordinates and geodetic datum. Please provide these details.\"\n}\n",
+      "prediction": {
+        "scientificName": "Rubus",
+        "identificationQualifier": "cf.",
+        "eventDate": "1997-09-13",
+        "decimalLatitude": null,
+        "decimalLongitude": null,
+        "geodeticDatum": null,
+        "follow_up_question": "Missing coordinates and geodetic datum. Please provide these details."
+      },
+      "expected": {
+        "scientificName": "Rubus pedemontanus",
+        "identificationQualifier": "cf.",
+        "eventDate": "1997-09-13",
+        "decimalLatitude": null,
+        "decimalLongitude": null,
+        "geodeticDatum": null,
+        "follow_up_question": "What are the collection coordinates (latitude/longitude) and geodetic datum for this specimen?"
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "sci(Rubus!=Rubus pedemontanus)"
+      }
+    },
+    {
+      "id": "F2-14",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "gbif:1261857246",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 10.411,
+      "raw_output": "{\n  \"scientificName\": \"Vigna\",\n  \"identificationQualifier\": \"cf.\",\n  \"eventDate\": null,\n  \"decimalLatitude\": 8.5,\n  \"decimalLongitude\": 21.2167,\n  \"geodeticDatum\": null,\n  \"follow_up_question\": \"What is the name of the datum not recorded?\"\n}\n",
+      "prediction": {
+        "scientificName": "Vigna",
+        "identificationQualifier": "cf.",
+        "eventDate": null,
+        "decimalLatitude": 8.5,
+        "decimalLongitude": 21.2167,
+        "geodeticDatum": null,
+        "follow_up_question": "What is the name of the datum not recorded?"
+      },
+      "expected": {
+        "scientificName": "Vigna richardsiae",
+        "identificationQualifier": "cf.",
+        "eventDate": null,
+        "decimalLatitude": 8.5,
+        "decimalLongitude": 21.2167,
+        "geodeticDatum": null,
+        "follow_up_question": "What is the specimen collection date (eventDate) and geodetic datum?"
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": true,
+        "reason": "sci(Vigna!=Vigna richardsiae)"
+      }
+    },
+    {
+      "id": "F2-15",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "gbif:34593910-ambiguous",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 13.724,
+      "raw_output": "{\n  \"scientificName\": \"Acalypha wilkesiana\",\n  \"identificationQualifier\": \"cf.\",\n  \"eventDate\": \"1985-04-05\",\n  \"decimalLatitude\": 21.333333333333332,\n  \"decimalLongitude\": 158.0,\n  \"geodeticDatum\": null,\n  \"follow_up_question\": \"hemispheres, datum\"\n}\n",
+      "prediction": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": "cf.",
+        "eventDate": "1985-04-05",
+        "decimalLatitude": 21.333333333333332,
+        "decimalLongitude": 158.0,
+        "geodeticDatum": null,
+        "follow_up_question": "hemispheres, datum"
+      },
+      "expected": {
+        "scientificName": "Acalypha wilkesiana",
+        "identificationQualifier": null,
+        "eventDate": null,
+        "decimalLatitude": null,
+        "decimalLongitude": null,
+        "geodeticDatum": null,
+        "follow_up_question": "Please confirm coordinate hemispheres (N/S, E/W), geodetic datum, and whether 04/05/1985 is DD/MM or MM/DD."
+      },
+      "score": {
+        "passed": false,
+        "qual_ok": false,
+        "reason": "qual(cf.!=None); date(1985-04-05!=None); coords(21.333333333333332,158.0!=None,None)"
+      }
+    }
+  ]
+}

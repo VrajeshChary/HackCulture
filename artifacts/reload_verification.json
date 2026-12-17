@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-12-15T12:17:52Z",
+  "cloud_training_status": "pending_r4_adaption_api_key",
+  "local_dual_layout_status": "verified",
+  "base_model_id": "Qwen/Qwen3.5-0.8B",
+  "base_model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "cuda_runtime_invariants": {
+    "use_kernels": false,
+    "hf_hub_disable_xet": "1",
+    "enable_thinking": false,
+    "dtype": "torch.bfloat16"
+  },
+  "dual_layout_smoke_checks": {
+    "causal_lm": {
+      "verified": true,
+      "timestamp_utc": "2026-12-15T12:17:27Z",
+      "python_executable": "D:\\Hacksmiths United\\HackCulture\\.venv\\Scripts\\python.exe",
+      "cuda_available": true,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "dtype": "torch.bfloat16",
+      "hf_hub_disable_xet": "1",
+      "use_kernels": false,
+      "enable_thinking": false,
+      "base_model_id": "Qwen/Qwen3.5-0.8B",
+      "base_model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "detected_layout": "causal_lm",
+      "checkpoint_version": "_local_smoke_causal@2fc06364",
+      "adapter_verification": {
+        "layout": "causal_lm",
+        "lora_tensor_count": 96,
+        "nonzero_lora_tensors": 96,
+        "total_lora_elements": 884736,
+        "total_lora_abs_sum": 88.473597,
+        "missing_keys": 0,
+        "unexpected_keys": 0
+      },
+      "peak_vram_mib": 1821.05,
+      "smoke_inference_count": 3,
+      "smoke_outputs": [
+        {
+          "id": "VA-0da20af1",
+          "drug_name": "dasatinib",
+          "gold_decision": "STANDARD",
+          "strict_json_valid": true,
+          "parse_note": "strict_json",
+          "pred_decision": "STANDARD",
+          "latency_ms": 4043.25,
+          "prompt_tokens": 813,
+          "completion_tokens": 87,
+          "raw_text_preview": "{\n  \"decision\": \"STANDARD\",\n  \"adjusted_dose\": \"100 mg once daily\",\n  \"follow_up_question\": null,\n  \"verbatim_evidence_span\": \"2.1 Dosage of Dasatinib Tablets in Adult Patients The recommended starting dosage of dasatinib tablets for chronic phase CML in adults is 100 mg administ"
+        },
+        {
+          "id": "VA-9e3173db",
+          "drug_name": "dasatinib",
+          "gold_decision": "STANDARD",
+          "strict_json_valid": true,
+          "parse_note": "strict_json",
+          "pred_decision": "DOSE_REDUCE",
+          "latency_ms": 4043.25,
+          "prompt_tokens": 803,
+          "completion_tokens": 91,
+          "raw_text_preview": "{\n  \"decision\": \"DOSE_REDUCE\",\n  \"adjusted_dose\": \"40 mg daily\",\n  \"follow_up_question\": null,\n  \"verbatim_evidence_span\": \"If dasatinib tablets must be administered with a strong CYP3A4 inhibitor, consider a dose decrease to: 40 mg daily for patients taking dasatinib tablets 140"
+        },
+        {
+          "id": "VA-655dbc97",
+          "drug_name": "dasatinib",
+          "gold_decision": "STANDARD",
+          "strict_json_valid": true,
+          "parse_note": "strict_json",
+          "pred_decision": "DOSE_REDUCE",
+          "latency_ms": 4043.25,
+          "prompt_tokens": 799,
+          "completion_tokens": 91,
+          "raw_text_preview": "{\n  \"decision\": \"DOSE_REDUCE\",\n  \"adjusted_dose\": \"40 mg daily\",\n  \"follow_up_question\": null,\n  \"verbatim_evidence_span\": \"If dasatinib tablets must be administered with a strong CYP3A4 inhibitor, consider a dose decrease to: 40 mg daily for patients taking dasatinib tablets 140"
+        }
+      ],
+      "file_check": {
+        "adapter_dir": "D:\\Hacksmiths United\\HackCulture\\checkpoints\\_local_smoke_causal",
+        "required_files_present": true,
+        "optional_files_present": [
+          "trainer_state.json",
+          "tokenizer_config.json",
+          "README.md"
+        ],
+        "file_sizes_bytes": {
+          "adapter_config.json": 1167,
+          "adapter_model.safetensors": 3551168,
+          "tokenizer.json": 19989339,
+          "trainer_state.json": 171,
+          "tokenizer_config.json": 1514,
+          "README.md": 5188
+        }
+      }
+    },
+    "image_text_to_text": {
+      "verified": true,
+      "timestamp_utc": "2026-12-15T12:17:50Z",
+      "python_executable": "D:\\Hacksmiths United\\HackCulture\\.venv\\Scripts\\python.exe",
+      "cuda_available": true,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "dtype": "torch.bfloat16",
+      "hf_hub_disable_xet": "1",
+      "use_kernels": false,
+      "enable_thinking": false,
+      "base_model_id": "Qwen/Qwen3.5-0.8B",
+      "base_model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "detected_layout": "image_text_to_text",
+      "checkpoint_version": "_local_smoke_vlm@2fc06364",
+      "adapter_verification": {
+        "layout": "image_text_to_text",
+        "lora_tensor_count": 96,
+        "nonzero_lora_tensors": 96,
+        "total_lora_elements": 884736,
+        "total_lora_abs_sum": 88.473597,
+        "missing_keys": 0,
+        "unexpected_keys": 0
+      },
+      "peak_vram_mib": 2013.35,
+      "smoke_inference_count": 3,
+      "smoke_outputs": [
+        {
+          "id": "VA-0da20af1",
+          "drug_name": "dasatinib",
+          "gold_decision": "STANDARD",
+          "strict_json_valid": true,
+          "parse_note": "strict_json",
+          "pred_decision": "STANDARD",
+          "latency_ms": 4039.4,
+          "prompt_tokens": 813,
+          "completion_tokens": 87,
+          "raw_text_preview": "{\n  \"decision\": \"STANDARD\",\n  \"adjusted_dose\": \"100 mg once daily\",\n  \"follow_up_question\": null,\n  \"verbatim_evidence_span\": \"2.1 Dosage of Dasatinib Tablets in Adult Patients The recommended starting dosage of dasatinib tablets for chronic phase CML in adults is 100 mg administ"
+        },
+        {
+          "id": "VA-9e3173db",
+          "drug_name": "dasatinib",
+          "gold_decision": "STANDARD",
+          "strict_json_valid": true,
+          "parse_note": "strict_json",
+          "pred_decision": "DOSE_REDUCE",
+          "latency_ms": 4039.4,
+          "prompt_tokens": 803,
+          "completion_tokens": 91,
+          "raw_text_preview": "{\n  \"decision\": \"DOSE_REDUCE\",\n  \"adjusted_dose\": \"40 mg daily\",\n  \"follow_up_question\": null,\n  \"verbatim_evidence_span\": \"If dasatinib tablets must be administered with a strong CYP3A4 inhibitor, consider a dose decrease to: 40 mg daily for patients taking dasatinib tablets 140"
+        },
+        {
+          "id": "VA-655dbc97",
+          "drug_name": "dasatinib",
+          "gold_decision": "STANDARD",
+          "strict_json_valid": true,
+          "parse_note": "strict_json",
+          "pred_decision": "DOSE_REDUCE",
+          "latency_ms": 4039.4,
+          "prompt_tokens": 799,
+          "completion_tokens": 91,
+          "raw_text_preview": "{\n  \"decision\": \"DOSE_REDUCE\",\n  \"adjusted_dose\": \"40 mg daily\",\n  \"follow_up_question\": null,\n  \"verbatim_evidence_span\": \"If dasatinib tablets must be administered with a strong CYP3A4 inhibitor, consider a dose decrease to: 40 mg daily for patients taking dasatinib tablets 140"
+        }
+      ],
+      "file_check": {
+        "adapter_dir": "D:\\Hacksmiths United\\HackCulture\\checkpoints\\_local_smoke_vlm",
+        "required_files_present": true,
+        "optional_files_present": [
+          "trainer_state.json",
+          "tokenizer_config.json",
+          "README.md"
+        ],
+        "file_sizes_bytes": {
+          "adapter_config.json": 1167,
+          "adapter_model.safetensors": 3552608,
+          "tokenizer.json": 19989339,
+          "trainer_state.json": 180,
+          "tokenizer_config.json": 1514,
+          "README.md": 5188
+        }
+      }
+    }
+  },
+  "production_checkpoint": null
+}

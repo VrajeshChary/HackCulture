@@ -1,0 +1,47 @@
+# Python environments & secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Model weights, large checkpoints & HF cache (keep small manifests/results tracked)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.ckpt
+*.h5
+checkpoints/
+adapters/
+hf_cache/
+wandb/
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+*.tmp
+.ipynb_checkpoints/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

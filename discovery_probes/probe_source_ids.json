@@ -1,0 +1,47 @@
+{
+  "description": "Source IDs reserved exclusively for Stage 1 discovery probes. Strictly exclude from all train, val, showcase, and blind test splits.",
+  "f1_excluded_source_ids": [
+    "openfda:set_id=005048dd-844f-468c-bf56-1a09727e3477",
+    "openfda:set_id=00896fff-081d-4553-be8c-1999a8a73dda",
+    "openfda:set_id=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "openfda:set_id=01b810b7-f4c8-4412-bbc5-b9220d8770d8",
+    "openfda:set_id=095a08ac-cf0e-497e-a682-ddef38d6b29c",
+    "openfda:set_id=0f69b9c6-8c00-45e2-b950-34dc5ae62352",
+    "openfda:set_id=10db92f9-2300-4a80-836b-673e1ae91610",
+    "openfda:set_id=13649035-a498-4e31-a7ea-8b18cedceca7"
+  ],
+  "f2_excluded_source_ids": [
+    "gbif:1261857246",
+    "gbif:1317301432",
+    "gbif:1841395147",
+    "gbif:1841587006",
+    "gbif:1841931366",
+    "gbif:1841931366-counterfactual",
+    "gbif:30853929",
+    "gbif:30860722",
+    "gbif:34593910",
+    "gbif:34593910-ambiguous",
+    "gbif:35929661",
+    "gbif:4032078136",
+    "gbif:4606358406",
+    "gbif:6362037112",
+    "gbif:6362037112-counterfactual"
+  ],
+  "f3_excluded_source_ids": [
+    "fdc:1850117",
+    "fdc:1935895",
+    "fdc:2077225",
+    "fdc:2167906",
+    "fdc:2167906-counterfactual",
+    "fdc:2338975",
+    "fdc:2382313",
+    "fdc:2415921-refined",
+    "fdc:2418219-ambig",
+    "fdc:2418830",
+    "fdc:2425039",
+    "fdc:2450876",
+    "fdc:2609326-coldpressed",
+    "fdc:2609326-refined",
+    "openfda:recall=F-0526-2018-ed5"
+  ]
+}

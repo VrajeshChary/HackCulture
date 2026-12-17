@@ -1,0 +1,182 @@
+{
+  "manifest_version": "labeldose-manifest-v1.0",
+  "generated_at": "2026-12-15T12:01:35Z",
+  "seed": 20261214,
+  "primary_data_source": {
+    "name": "openFDA Drug Label API",
+    "url": "https://api.fda.gov/drug/label.json",
+    "license": "CC0-1.0",
+    "raw_cache_path": "data/raw/openfda_labels.jsonl",
+    "raw_cache_sha256": "b4dfe87c1f58805b299d14461b2d69f9a2044b1710a9857e8657d74069549c47",
+    "raw_unique_generic_roots": 370
+  },
+  "provenance_accounting": {
+    "real_openfda_spl_excerpts_all_splits": 2017,
+    "train_val_clause_verified_rows": 1801,
+    "independent_eval_curated_rows_showcase_sealed": 216
+  },
+  "leakage_controls": {
+    "excluded_probe_source_ids_count": 38,
+    "excluded_f1_probe_roots": [
+      "allopurinol",
+      "apixaban",
+      "colchicine",
+      "dabigatran",
+      "gabapentin",
+      "metformin",
+      "rivaroxaban",
+      "simvastatin"
+    ],
+    "probe_source_id_overlap": 0,
+    "probe_generic_root_overlap": 0,
+    "cross_split_generic_root_overlaps": {
+      "train_vs_val": [],
+      "train_vs_showcase": [],
+      "train_vs_sealed_test": [],
+      "val_vs_showcase": [],
+      "val_vs_sealed_test": [],
+      "showcase_vs_sealed_test": []
+    },
+    "cross_split_exact_hash_overlaps": {
+      "train_vs_val": 0,
+      "train_vs_showcase": 0,
+      "train_vs_sealed_test": 0,
+      "val_vs_showcase": 0,
+      "val_vs_sealed_test": 0,
+      "showcase_vs_sealed_test": 0
+    },
+    "max_cross_split_excerpt_jaccard": 0.5253,
+    "unseen_drug_class_epc_overlap_with_train_val": [],
+    "unseen_drug_class_epc_count": 18,
+    "singleton_pair_ids_across_all_splits": 0,
+    "pair_completeness_verified": true,
+    "zero_leakage_verified": true
+  },
+  "sealed_test_compliance": {
+    "total_rows": 199,
+    "unique_generic_roots": 35,
+    "realistic_prevalence_total": 129,
+    "unseen_drug_class_rows": 39,
+    "stress_counterfactual_rows": 70,
+    "stress_counterfactual_pairs": 23,
+    "stress_need_info_rows": 24
+  },
+  "splits": {
+    "train": {
+      "file": "data/splits/train.jsonl",
+      "sha256": "c3f1d1390b9de1fb075aa77241dcc0378fccc5c3c972c5d877368c7da6913184",
+      "row_count": 1459,
+      "unique_generic_roots": 138,
+      "unique_source_ids": 138,
+      "decision_counts": {
+        "STANDARD": 456,
+        "DOSE_REDUCE": 214,
+        "CONTRAINDICATED": 321,
+        "MONITOR": 242,
+        "NEED_INFO": 226
+      },
+      "slice_counts": {
+        "interaction_exception": 166,
+        "interaction_precedence": 33,
+        "routine": 146,
+        "invariance": 146,
+        "counterfactual_pair": 300,
+        "missing_evidence": 226,
+        "hepatic_exception": 214,
+        "renal_exception": 228
+      },
+      "patient_origin_counts": {
+        "curated_template": 787,
+        "counterfactual_edit": 446,
+        "missing_info_ablation": 226
+      },
+      "unique_pair_ids": 223,
+      "singleton_pair_ids": 0
+    },
+    "val": {
+      "file": "data/splits/val.jsonl",
+      "sha256": "b5197d1d44bff9674e5b4317c6c5da6ae3e05612baa3ba21d8624ec2b4843ba4",
+      "row_count": 342,
+      "unique_generic_roots": 30,
+      "unique_source_ids": 30,
+      "decision_counts": {
+        "STANDARD": 116,
+        "DOSE_REDUCE": 60,
+        "CONTRAINDICATED": 65,
+        "MONITOR": 49,
+        "NEED_INFO": 52
+      },
+      "slice_counts": {
+        "routine": 38,
+        "invariance": 38,
+        "interaction_exception": 34,
+        "counterfactual_pair": 82,
+        "missing_evidence": 52,
+        "interaction_precedence": 8,
+        "hepatic_exception": 49,
+        "renal_exception": 41
+      },
+      "patient_origin_counts": {
+        "curated_template": 170,
+        "counterfactual_edit": 120,
+        "missing_info_ablation": 52
+      },
+      "unique_pair_ids": 60,
+      "singleton_pair_ids": 0
+    },
+    "showcase": {
+      "file": "data/splits/showcase.jsonl",
+      "sha256": "02d1677f50c75bc958e7cc0ea6fa6769a7649affd0597ca7ca2c9db87a3452f9",
+      "row_count": 17,
+      "unique_generic_roots": 8,
+      "unique_source_ids": 8,
+      "decision_counts": {
+        "STANDARD": 5,
+        "DOSE_REDUCE": 4,
+        "CONTRAINDICATED": 3,
+        "MONITOR": 3,
+        "NEED_INFO": 2
+      },
+      "slice_counts": {
+        "routine": 3,
+        "renal_monitor": 2,
+        "counterfactual_pair": 8,
+        "missing_evidence": 2,
+        "invariance": 2
+      },
+      "patient_origin_counts": {
+        "independent_clinical_vignette": 5,
+        "counterfactual_edit": 10,
+        "missing_info_ablation": 2
+      },
+      "unique_pair_ids": 5,
+      "singleton_pair_ids": 0
+    },
+    "sealed_test": {
+      "file": "data/splits/sealed_test.jsonl",
+      "sha256": "90ed6420a19262f3b7270093b8788e79afa06e1ee0196012177d0e9014c99b95",
+      "row_count": 199,
+      "unique_generic_roots": 35,
+      "unique_source_ids": 35,
+      "decision_counts": {
+        "STANDARD": 75,
+        "DOSE_REDUCE": 48,
+        "CONTRAINDICATED": 29,
+        "MONITOR": 12,
+        "NEED_INFO": 35
+      },
+      "slice_counts": {
+        "unseen_drug_class": 39,
+        "realistic_prevalence": 90,
+        "stress_counterfactual": 70
+      },
+      "patient_origin_counts": {
+        "independent_clinical_vignette": 129,
+        "counterfactual_edit": 46,
+        "missing_info_ablation": 24
+      },
+      "unique_pair_ids": 23,
+      "singleton_pair_ids": 0
+    }
+  }
+}

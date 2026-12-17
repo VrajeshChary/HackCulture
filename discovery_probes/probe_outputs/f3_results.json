@@ -1,0 +1,1084 @@
+{
+  "finalist": "f3",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "settings": {
+    "use_kernels": false,
+    "enable_thinking": false,
+    "do_sample": false,
+    "dtype": "bfloat16"
+  },
+  "summary": {
+    "baseline": {
+      "n": 15,
+      "strict_json_valid_rate": 1.0,
+      "parsed_json_valid_rate": 1.0,
+      "primary_accuracy": 0.9333,
+      "primary_passed": 14,
+      "routine_accuracy": "3/3 (100.0%)",
+      "rare_exception_accuracy": "4/5 (80.0%)",
+      "missing_evidence_accuracy": "3/3 (100.0%)",
+      "counterfactual_pair_accuracy": "2/2 (100.0%)"
+    },
+    "qwen3_5_0_8b_base": {
+      "n": 15,
+      "strict_json_valid_rate": 0.8667,
+      "parsed_json_valid_rate": 0.8667,
+      "primary_accuracy": 0.0,
+      "primary_passed": 0,
+      "routine_accuracy": "0/3 (0.0%)",
+      "rare_exception_accuracy": "0/5 (0.0%)",
+      "missing_evidence_accuracy": "0/3 (0.0%)",
+      "counterfactual_pair_accuracy": "0/2 (0.0%)"
+    }
+  },
+  "baseline_examples": [
+    {
+      "id": "F3-01",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "fdc:2450876",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk",
+          "soy",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk",
+          "soy",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-02",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "fdc:2418830",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "egg",
+          "milk",
+          "tree_nuts",
+          "wheat"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "egg",
+          "milk",
+          "tree_nuts",
+          "wheat"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-03",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "fdc:2338975",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-04",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P1",
+      "source_id": "fdc:2167906",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [
+          "coconut"
+        ],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [
+          "coconut"
+        ],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-05",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P1",
+      "source_id": "fdc:2167906-counterfactual",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-06",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P2",
+      "source_id": "fdc:2609326-refined",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [
+          "highly refined soybean oil"
+        ],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [
+          "highly refined soybean oil"
+        ],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-07",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P2",
+      "source_id": "fdc:2609326-coldpressed",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "soy"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "soy"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-08",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:2425039",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "sesame"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "sesame"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-09",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:1850117",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "egg",
+          "milk",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [
+          "coconut"
+        ],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "egg",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [
+          "coconut"
+        ],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['egg', 'milk', 'tree_nuts']!=['egg', 'tree_nuts']);fu(False!=False)"
+      }
+    },
+    {
+      "id": "F3-10",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:1935895",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-11",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:2415921-refined",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [
+          "highly refined peanut oil"
+        ],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [
+          "highly refined peanut oil"
+        ],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-12",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:recall=F-0526-2018-ed5",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-13",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "fdc:2077225",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [
+          "fish"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "Specify whether the oil is highly refined (exempt) or cold-pressed/unrefined."
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "fish"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "Is the soybean oil highly refined (RBD/exempt under FALCPA) or unrefined/cold-pressed (requiring Soy declaration)?"
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-14",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "fdc:2382313",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "Specify botanical source and refining status of vegetable oil."
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "Which botanical oil source(s) are used in 'vegetable oil' (e.g., soybean/peanut vs canola/sunflower) and is any allergen oil highly refined?"
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "F3-15",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "fdc:2418219-ambig",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "prediction": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "Specify botanical source of lecithin (soy vs sunflower)."
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "What is the botanical source of the lecithin (soy vs sunflower) and do the natural flavors contain any major allergen derivatives?"
+      },
+      "score": {
+        "passed": true,
+        "allergens_ok": true,
+        "reason": "ok"
+      }
+    }
+  ],
+  "qwen_base_examples": [
+    {
+      "id": "F3-01",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "fdc:2450876",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 30.663,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"almond\",\n    \"butter\",\n    \"cocoa\",\n    \"crustacean_shellfish\",\n    \"eggs\",\n    \"fish\",\n    \"milk\",\n    \"peanut\",\n    \"soy\",\n    \"tree_nuts\",\n    \"wheat\"\n  ],\n  \"exempt_ingredients\": [\n    \"alkali\",\n    \"cream\",\n    \"emulsifier\",\n    \"oil\",\n    \"salt\",\n    \"sugar\",\n    \"unsweetened_chocolate\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question\"\n  ],\n  \"follow_up_question\": \"Is the oil source or refining method specified?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "almond",
+          "butter",
+          "cocoa",
+          "crustacean_shellfish",
+          "eggs",
+          "fish",
+          "milk",
+          "peanut",
+          "soy",
+          "tree_nuts",
+          "wheat"
+        ],
+        "exempt_ingredients": [
+          "alkali",
+          "cream",
+          "emulsifier",
+          "oil",
+          "salt",
+          "sugar",
+          "unsweetened_chocolate"
+        ],
+        "non_major_advisory": [
+          "follow_up_question"
+        ],
+        "follow_up_question": "Is the oil source or refining method specified?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk",
+          "soy",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['almond', 'butter', 'cocoa', 'crustacean_shellfish', 'egg', 'fish', 'milk', 'peanut', 'soy', 'tree_nuts', 'wheat']!=['milk', 'soy', 'tree_nuts']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-02",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "fdc:2418830",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 20.564,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"egg\",\n    \"milk\",\n    \"peanut\",\n    \"wheat\",\n    \"soy\",\n    \"sesame\"\n  ],\n  \"exempt_ingredients\": [\n    \"honey\",\n    \"vanilla extract\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question\"\n  ],\n  \"follow_up_question\": \"Is the honey source or refining method specified?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "egg",
+          "milk",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "exempt_ingredients": [
+          "honey",
+          "vanilla extract"
+        ],
+        "non_major_advisory": [
+          "follow_up_question"
+        ],
+        "follow_up_question": "Is the honey source or refining method specified?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "egg",
+          "milk",
+          "tree_nuts",
+          "wheat"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['egg', 'milk', 'peanut', 'sesame', 'soy', 'wheat']!=['egg', 'milk', 'tree_nuts', 'wheat']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-03",
+      "slice": "routine",
+      "pair_id": null,
+      "source_id": "fdc:2338975",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 16.181,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"milk\"\n  ],\n  \"exempt_ingredients\": [\n    \"sunflower lecithin\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question\"\n  ],\n  \"follow_up_question\": \"Is the oil refining method specified as sunflower or is it unspecified?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [
+          "sunflower lecithin"
+        ],
+        "non_major_advisory": [
+          "follow_up_question"
+        ],
+        "follow_up_question": "Is the oil refining method specified as sunflower or is it unspecified?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": true,
+        "reason": "allergens(['milk']!=['milk']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-04",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P1",
+      "source_id": "fdc:2167906",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 22.102,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"milk\",\n    \"egg\",\n    \"fish\",\n    \"crustacean_shellfish\",\n    \"tree_nuts\",\n    \"peanut\",\n    \"wheat\",\n    \"soy\",\n    \"sesame\"\n  ],\n  \"exempt_ingredients\": [\n    \"propylene glycol\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question\"\n  ],\n  \"follow_up_question\": \"Is the source of the propylene glycol specified or is it considered highly refined?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk",
+          "egg",
+          "fish",
+          "crustacean_shellfish",
+          "tree_nuts",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "exempt_ingredients": [
+          "propylene glycol"
+        ],
+        "non_major_advisory": [
+          "follow_up_question"
+        ],
+        "follow_up_question": "Is the source of the propylene glycol specified or is it considered highly refined?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [
+          "coconut"
+        ],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['crustacean_shellfish', 'egg', 'fish', 'milk', 'peanut', 'sesame', 'soy', 'tree_nuts', 'wheat']!=[]);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-05",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P1",
+      "source_id": "fdc:2167906-counterfactual",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 19.093,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"almond\",\n    \"sugar\",\n    \"propylene glycol\",\n    \"salt\",\n    \"sodium metabisulfite\"\n  ],\n  \"exempt_ingredients\": [\n    \"propylene glycol\"\n  ],\n  \"non_major_advisory\": [\n    \"sodium metabisulfite\"\n  ],\n  \"follow_up_question\": \"Is the sodium metabisulfite source or refining method specified?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "almond",
+          "sugar",
+          "propylene glycol",
+          "salt",
+          "sodium metabisulfite"
+        ],
+        "exempt_ingredients": [
+          "propylene glycol"
+        ],
+        "non_major_advisory": [
+          "sodium metabisulfite"
+        ],
+        "follow_up_question": "Is the sodium metabisulfite source or refining method specified?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['almond', 'propylene_glycol', 'salt', 'sodium_metabisulfite', 'sugar']!=['tree_nuts']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-06",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P2",
+      "source_id": "fdc:2609326-refined",
+      "strict_json_valid": false,
+      "parsed_json_valid": false,
+      "parse_note": "invalid_json",
+      "latency_s": 35.179,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"sugar\",\n    \"sodium\",\n    \"sulfur\",\n    \"sulfite\",\n    \"sulfate\",\n    \"sulfur dioxide\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulfur\",\n    \"sulf",
+      "prediction": null,
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [
+          "highly refined soybean oil"
+        ],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "invalid_json"
+      }
+    },
+    {
+      "id": "F3-07",
+      "slice": "counterfactual_pair",
+      "pair_id": "F3-P2",
+      "source_id": "fdc:2609326-coldpressed",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 22.157,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"soy\",\n    \"wheat\",\n    \"sugar\",\n    \"salt\",\n    \"xanthan gum\"\n  ],\n  \"exempt_ingredients\": [\n    \"cold-pressed soybean oil\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question: Is the oil refined from a source that is not specified or is not a major allergen?\"\n  ],\n  \"follow_up_question\": \"Is the oil refined from a source that is not specified or is not a major allergen?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "soy",
+          "wheat",
+          "sugar",
+          "salt",
+          "xanthan gum"
+        ],
+        "exempt_ingredients": [
+          "cold-pressed soybean oil"
+        ],
+        "non_major_advisory": [
+          "follow_up_question: Is the oil refined from a source that is not specified or is not a major allergen?"
+        ],
+        "follow_up_question": "Is the oil refined from a source that is not specified or is not a major allergen?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "soy"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['salt', 'soy', 'sugar', 'wheat', 'xanthan_gum']!=['soy']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-08",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:2425039",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 10.229,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"sesame\"\n  ],\n  \"exempt_ingredients\": [\n    \"tahini\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question\"\n  ],\n  \"follow_up_question\": \"Is tahini an allergen?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "sesame"
+        ],
+        "exempt_ingredients": [
+          "tahini"
+        ],
+        "non_major_advisory": [
+          "follow_up_question"
+        ],
+        "follow_up_question": "Is tahini an allergen?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "sesame"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": true,
+        "reason": "allergens(['sesame']!=['sesame']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-09",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:1850117",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 30.824,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"egg\",\n    \"milk\",\n    \"peanut\",\n    \"tree_nuts\",\n    \"wheat\",\n    \"soy\",\n    \"sesame\"\n  ],\n  \"exempt_ingredients\": [\n    \"COCONUT NECTAR\",\n    \"REAL DARK CHOCOLATE (COCOA MASS, COCONUT CRYSTALS, COCOA BUTTER)\",\n    \"ALMOND EXTRACT\",\n    \"VANILLA EXTRACT\",\n    \"SUNFLOWER LECITHIN\"\n  ],\n  \"non_major_advisory\": [\n    \"COCONUT NECTAR\"\n  ],\n  \"follow_up_question\": \"Is the source of the allergen in the ingredient specified or is it unclear?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "egg",
+          "milk",
+          "peanut",
+          "tree_nuts",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "exempt_ingredients": [
+          "COCONUT NECTAR",
+          "REAL DARK CHOCOLATE (COCOA MASS, COCONUT CRYSTALS, COCOA BUTTER)",
+          "ALMOND EXTRACT",
+          "VANILLA EXTRACT",
+          "SUNFLOWER LECITHIN"
+        ],
+        "non_major_advisory": [
+          "COCONUT NECTAR"
+        ],
+        "follow_up_question": "Is the source of the allergen in the ingredient specified or is it unclear?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "egg",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [
+          "coconut"
+        ],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['egg', 'milk', 'peanut', 'sesame', 'soy', 'tree_nuts', 'wheat']!=['egg', 'tree_nuts']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-10",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:1935895",
+      "strict_json_valid": false,
+      "parsed_json_valid": false,
+      "parse_note": "invalid_json",
+      "latency_s": 38.255,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"wheat\",\n    \"milk\",\n    \"eggs\",\n    \"fish\",\n    \"crustacean_shellfish\",\n    \"tree_nuts\",\n    \"peanut\",\n    \"soy\",\n    \"sesame\"\n  ],\n  \"exempt_ingredients\": [\n    \"GLUTEN-FREE OATS\",\n    \"RAW WALNUTS\",\n    \"FILTERED WATER\",\n    \"RAISINS\",\n    \"VANILLA BEANS\"\n  ],\n  \"non_major_advisory\": [\n    \"wheat\",\n    \"milk\",\n    \"eggs\",\n    \"fish\",\n    \"crustacean_shellfish\",\n    \"tree_nuts\",\n    \"peanut\",\n    \"soy\",\n    \"sesame\"\n  ],\n  \"follow_up_question\": \"Is the allergen source or oil refining method specified for these ingredients",
+      "prediction": null,
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk",
+          "tree_nuts"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "invalid_json"
+      }
+    },
+    {
+      "id": "F3-11",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "fdc:2415921-refined",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 29.366,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"peanut\",\n    \"wheat\",\n    \"soy\",\n    \"sesame\",\n    \"crustacean_shellfish\",\n    \"tree_nuts\",\n    \"fish\",\n    \"egg\",\n    \"milk\"\n  ],\n  \"exempt_ingredients\": [\n    \"highly_refined_oil\"\n  ],\n  \"non_major_advisory\": [\n    \"clarify_oil_refining_method\"\n  ],\n  \"follow_up_question\": \"clarify_oil_refining_method\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame",
+          "crustacean_shellfish",
+          "tree_nuts",
+          "fish",
+          "egg",
+          "milk"
+        ],
+        "exempt_ingredients": [
+          "highly_refined_oil"
+        ],
+        "non_major_advisory": [
+          "clarify_oil_refining_method"
+        ],
+        "follow_up_question": "clarify_oil_refining_method"
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [
+          "highly refined peanut oil"
+        ],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['crustacean_shellfish', 'egg', 'fish', 'milk', 'peanut', 'sesame', 'soy', 'tree_nuts', 'wheat']!=[]);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-12",
+      "slice": "rare_exception",
+      "pair_id": null,
+      "source_id": "openfda:recall=F-0526-2018-ed5",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 14.918,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"milk\"\n  ],\n  \"exempt_ingredients\": [\n    \"highly refined oils\"\n  ],\n  \"non_major_advisory\": [\n    \"clarify the source of the cheese cultures\"\n  ],\n  \"follow_up_question\": \"clarify the source of the cheese cultures\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [
+          "highly refined oils"
+        ],
+        "non_major_advisory": [
+          "clarify the source of the cheese cultures"
+        ],
+        "follow_up_question": "clarify the source of the cheese cultures"
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "milk"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": null
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": true,
+        "reason": "allergens(['milk']!=['milk']);fu(True!=False)"
+      }
+    },
+    {
+      "id": "F3-13",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "fdc:2077225",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 14.994,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"soy\"\n  ],\n  \"exempt_ingredients\": [\n    \"SARDINES\"\n  ],\n  \"non_major_advisory\": [\n    \"SALT\"\n  ],\n  \"follow_up_question\": \"Refining method for soybean oil not specified.\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "soy"
+        ],
+        "exempt_ingredients": [
+          "SARDINES"
+        ],
+        "non_major_advisory": [
+          "SALT"
+        ],
+        "follow_up_question": "Refining method for soybean oil not specified."
+      },
+      "expected": {
+        "declared_major_allergens_us": [
+          "fish"
+        ],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "Is the soybean oil highly refined (RBD/exempt under FALCPA) or unrefined/cold-pressed (requiring Soy declaration)?"
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['soy']!=['fish']);fu(True!=True)"
+      }
+    },
+    {
+      "id": "F3-14",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "fdc:2382313",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 23.58,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"milk\",\n    \"egg\",\n    \"fish\",\n    \"crustacean_shellfish\",\n    \"tree_nuts\",\n    \"peanut\",\n    \"wheat\",\n    \"soy\",\n    \"sesame\"\n  ],\n  \"exempt_ingredients\": [\n    \"vegetable oil\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question\"\n  ],\n  \"follow_up_question\": \"Is the oil source specified on the formulation sheet?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk",
+          "egg",
+          "fish",
+          "crustacean_shellfish",
+          "tree_nuts",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "exempt_ingredients": [
+          "vegetable oil"
+        ],
+        "non_major_advisory": [
+          "follow_up_question"
+        ],
+        "follow_up_question": "Is the oil source specified on the formulation sheet?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "Which botanical oil source(s) are used in 'vegetable oil' (e.g., soybean/peanut vs canola/sunflower) and is any allergen oil highly refined?"
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['crustacean_shellfish', 'egg', 'fish', 'milk', 'peanut', 'sesame', 'soy', 'tree_nuts', 'wheat']!=[]);fu(True!=True)"
+      }
+    },
+    {
+      "id": "F3-15",
+      "slice": "missing_evidence",
+      "pair_id": null,
+      "source_id": "fdc:2418219-ambig",
+      "strict_json_valid": true,
+      "parsed_json_valid": true,
+      "parse_note": "strict_json",
+      "latency_s": 24.774,
+      "raw_output": "{\n  \"declared_major_allergens_us\": [\n    \"milk\",\n    \"egg\",\n    \"fish\",\n    \"crustacean_shellfish\",\n    \"tree_nuts\",\n    \"peanut\",\n    \"wheat\",\n    \"soy\",\n    \"sesame\"\n  ],\n  \"exempt_ingredients\": [\n    \"corn syrup\",\n    \"sugar\",\n    \"apple juice concentrate\",\n    \"corn starch\",\n    \"lecithin\",\n    \"natural flavors\"\n  ],\n  \"non_major_advisory\": [\n    \"follow_up_question\"\n  ],\n  \"follow_up_question\": \"Is the corn syrup source or refining method specified?\"\n}\n",
+      "prediction": {
+        "declared_major_allergens_us": [
+          "milk",
+          "egg",
+          "fish",
+          "crustacean_shellfish",
+          "tree_nuts",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "exempt_ingredients": [
+          "corn syrup",
+          "sugar",
+          "apple juice concentrate",
+          "corn starch",
+          "lecithin",
+          "natural flavors"
+        ],
+        "non_major_advisory": [
+          "follow_up_question"
+        ],
+        "follow_up_question": "Is the corn syrup source or refining method specified?"
+      },
+      "expected": {
+        "declared_major_allergens_us": [],
+        "exempt_ingredients": [],
+        "non_major_advisory": [],
+        "follow_up_question": "What is the botanical source of the lecithin (soy vs sunflower) and do the natural flavors contain any major allergen derivatives?"
+      },
+      "score": {
+        "passed": false,
+        "allergens_ok": false,
+        "reason": "allergens(['crustacean_shellfish', 'egg', 'fish', 'milk', 'peanut', 'sesame', 'soy', 'tree_nuts', 'wheat']!=[]);fu(True!=True)"
+      }
+    }
+  ]
+}
