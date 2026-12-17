@@ -1,6 +1,10 @@
 # LabelDose — FDA Drug Label Renal, Hepatic & CYP Dosing Exception Resolver
 
-**LabelDose** is an open-weights (`Apache-2.0`) clinical decision-support (CDS) label-auditing system built for the **HackCulture Adaptive Intelligence Challenge** (`Qwen/Qwen3.5-0.8B`, pinned revision `2fc06364715b967f1860aea9cf38778875588b17` + Adaption `Adaptive Data` & `AutoScientist` + deterministic label-span guardrails).
+- **Hugging Face Model**: https://huggingface.co/vrajeshchary/LabelDose-Qwen3.5-2B-LoRA
+- **Kaggle Model**: https://www.kaggle.com/models/mvrajeshchary/labeldose-qwen3-5-2b-lora
+- **GitHub Repository**: https://github.com/VrajeshChary/HackCulture
+
+**LabelDose** is an open-weights (`Apache-2.0`) clinical decision-support (CDS) label-auditing system built for the **HackCulture Adaptive Intelligence Challenge** (`Qwen/Qwen3.5-2B` LoRA via Adaption `AutoScientist`, `best_win_rate=0.6054` + deterministic label-span guardrails).
 
 > **Research-Only Safety Notice**: LabelDose audits provided FDA Structured Product Labeling (SPL) excerpts and outputs structured JSON with exact `verbatim_evidence_span` substrings and calibrated `NEED_INFO` abstention. It is **not** autonomous prescribing.
 
