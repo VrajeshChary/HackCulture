@@ -1,6 +1,6 @@
 # LabelDose — Kaggle Models & CC0 Dataset Release
 
-**LabelDose** adapts `Qwen/Qwen3.5-0.8B` (`revision: 2fc06364715b967f1860aea9cf38778875588b17`, `Apache-2.0`) on leakage-controlled `CC0-1.0` openFDA Drug Label SPL dosing rules using Adaption (`Adaptive Data` + `AutoScientist`) and deterministic guardrail verification.
+**LabelDose** adapts `Qwen/Qwen3.5-2B` (`revision: 15852e8c16360a2fea060d615a32b45270f8a8fc`, `Apache-2.0`) on leakage-controlled `CC0-1.0` openFDA Drug Label SPL dosing rules using Adaption (`Adaptive Data` + `AutoScientist`) and deterministic guardrail verification.
 
 ## Package Contents
 
@@ -11,7 +11,7 @@
 
 ## Provenance & Audit Summary
 
-- **Adapter Status**: `pending_adaption_run` (pre-Adaption baseline evaluation locked; Adaption AutoScientist run awaiting `ADAPTION_API_KEY`)
+- **Adapter Status**: `checkpoints/labeldose_lora`
 - **Total Real openFDA SPL Rows**: `2017` across `211` unique `generic_root`s
 - **Leakage Controls**: `38` excluded probe IDs, `8` excluded probe roots, `zero_leakage_verified=True`
 - **Manual Audit**: `69/69` verified, `label_noise_rate=0.00%`
@@ -24,26 +24,37 @@
 | `showcase` | `data/splits/showcase.jsonl` | 17 | 8 | 5 | `02d1677f50c75bc958e7cc0ea6fa6769a7649affd0597ca7ca2c9db87a3452f9` |
 | `sealed_test` | `data/splits/sealed_test.jsonl` | 199 | 35 | 23 | `90ed6420a19262f3b7270093b8788e79afa06e1ee0196012177d0e9014c99b95` |
 
-## Reconciled Validation Results (`val`, `n=342`)
+## Reconciled Validation Results (`val`, `n=199`)
 
 | Condition | Decision Exact Match | Adjusted Dose Match | Strict JSON | Evidence Grounded | Schema Consistency | `NEED_INFO` F1 | Flip Pair Acc | Invariance Pair Acc | Critical False Reassurance |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `simple_domain_method` | 69.59% (238/342) | 30.68% (54/176) | 100.00% | 100.00% | 100.00% | 0.7736 | 14.63% (6/41) | 26.32% (5/19) | 12.80% (16/125) |
-| `well_prompted_base` | 42.69% (146/342) | 43.18% (76/176) | 100.00% | 72.22% | 86.84% | 0.0377 | 19.51% (8/41) | 15.79% (3/19) | 0.80% (1/125) |
-| `adapted_model` (Adapted Model (Adaption LoRA raw)) | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` |
-| `complete_application` (Complete Application (Adapted LoRA + Guardrails)) | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` |
+| `simple_domain_method` | 61.81% (123/199) | 4.88% (6/123) | 100.00% | 100.00% | 100.00% | 0.8182 | 5.56% (1/18) | 0.00% (0/5) | 20.78% (16/77) |
+| `well_prompted_base` | 60.80% (121/199) | 30.89% (38/123) | 100.00% | 81.91% | 94.47% | 0.4444 | 11.11% (2/18) | 40.00% (2/5) | 15.58% (12/77) |
+| `adapted_model` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 98.49% | 97.49% | 0.9429 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
+| `complete_application` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 100.00% | 100.00% | 0.9296 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
 
 ### Paired Comparisons (`val`)
 
 | Comparison | N | Wins | Ties (Both Correct) | Ties (Both Wrong) | Regressions | Decision Δ | Dose Δ | Span Grounded Δ | `NEED_INFO` F1 Δ | Flip Pair Δ | Invariance Pair Δ | Critical False Reassurance Δ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `well_prompted_base_vs_simple_domain_method` | 342 | 56 | 90 | 48 | 148 | -26.90 pp | +12.50 pp | -27.78 pp | -73.59 pp | +4.88 pp | -10.53 pp | -12.00 pp |
+| `well_prompted_base_vs_simple_domain_method` | 199 | 29 | 92 | 47 | 31 | -1.01 pp | +26.01 pp | -18.09 pp | -37.38 pp | +5.55 pp | +40.00 pp | -5.20 pp |
+| `adapted_model_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +16.58 pp | +49.85 pp | 0.00 pp | -20.00 pp | -11.68 pp |
+| `adapted_model_vs_simple_domain_method` | 199 | 39 | 110 | 37 | 13 | +13.06 pp | +22.76 pp | -1.51 pp | +12.47 pp | +5.55 pp | +20.00 pp | -16.88 pp |
+| `complete_application_vs_adapted_model` | 199 | 0 | 149 | 50 | 0 | 0.00 pp | 0.00 pp | +1.51 pp | -1.33 pp | 0.00 pp | 0.00 pp | 0.00 pp |
+| `complete_application_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +18.09 pp | +48.52 pp | 0.00 pp | -20.00 pp | -11.68 pp |
 
 ### Sealed Test Status
 
-`frozen_pending_adapted_checkpoint` (`sealed_test` contains 199 rows / 35 roots, frozen pending locked Adaption checkpoint).
+`evaluated_with_locked_checkpoint` (`n=199`)
+
+| Condition | Decision Exact Match | Adjusted Dose Match | Strict JSON | Evidence Grounded | Schema Consistency | `NEED_INFO` F1 | Flip Pair Acc | Invariance Pair Acc | Critical False Reassurance |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `simple_domain_method` | 61.81% (123/199) | 4.88% (6/123) | 100.00% | 100.00% | 100.00% | 0.8182 | 5.56% (1/18) | 0.00% (0/5) | 20.78% (16/77) |
+| `well_prompted_base` | 60.80% (121/199) | 30.89% (38/123) | 100.00% | 81.91% | 94.47% | 0.4444 | 11.11% (2/18) | 40.00% (2/5) | 15.58% (12/77) |
+| `adapted_model` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 98.49% | 97.49% | 0.9429 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
+| `complete_application` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 100.00% | 100.00% | 0.9296 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
 
 ## Intended Use & Limitations
 
 - Research-only clinical decision-support (CDS) label-auditing tool; not autonomous prescribing.
-- Pre-Adaption baselines show `well_prompted_base` `NEED_INFO` F1 `0.0377` and `simple_domain_method` critical false reassurance `12.80%` on `val` (`n=342`).
+- Pre-Adaption baselines show `well_prompted_base` `NEED_INFO` F1 `0.4444` and `simple_domain_method` critical false reassurance `20.78%` on `val` (`n=199`).

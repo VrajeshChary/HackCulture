@@ -145,12 +145,12 @@ def write_r4_pending_actions_md(
         "& \".\\.venv\\Scripts\\python.exe\" -m labeldose.adaption_pipeline.run_adaption",
         "```",
         "This executes:",
-        "1. `client.autoscientist.list_models()` (confirms `Qwen/Qwen3.5-0.8B`) & `list()` (idempotent retry guard).",
+        f"1. `client.autoscientist.list_models()` (confirms `{BASE_MODEL_ID}`) & `list()` (idempotent retry guard).",
         "2. `client.datasets.upload_file(..., processing_mode=\"raw\", column_mapping={\"prompt\": \"prompt\", \"completion\": \"completion\"})` -> `train_raw_id`.",
         "3. `client.datasets.upload_file(..., processing_mode=\"adapt\")` -> `train_adapt_src_id`.",
         "4. `client.datasets.adapt(..., prompt_rephrase=False, hallucination_mitigation=False, estimate=True -> False)` + `wait_for_completion` + `get_evaluation` + `custom_evals.create`.",
         "5. **Post-Adapt Integrity Gate (`datasets.download`)**: verifies JSON validity, `decision` & `adjusted_dose` preservation, and exact `verbatim_evidence_span` substring match (`>= 98%` required; otherwise falls back cleanly to `train_raw_id`).",
-        "6. `client.autoscientist.recommend_hyperparams(...)` + `autoscientist.create(model=\"Qwen/Qwen3.5-0.8B\", training_method=\"instruction\", data_format=\"instruction\", hyperparams={\"training_type\": \"lora\", \"batch_size\": \"max\", \"lora_r\": 16, \"lora_alpha\": 32}, max_iterations=3, target_win_rate=0.75)`.",
+        f"6. `client.autoscientist.recommend_hyperparams(...)` + `autoscientist.create(model=\"{BASE_MODEL_ID}\", training_method=\"instruction\", data_format=\"instruction\", hyperparams={{\"training_type\": \"lora\", \"batch_size\": \"max\", \"lora_r\": 16, \"lora_alpha\": 32}}, max_iterations=3, target_win_rate=0.75)`.",
         "7. Streams `.tgz` via `client.autoscientist.with_streaming_response.download(run.id)` -> `checkpoints/labeldose_lora/` and runs clean-env CUDA reload + 3-row smoke inference -> `artifacts/reload_verification.json`.",
         "8. Evaluates `val.jsonl` (`adapted_model` + `complete_application`) and runs `val_error_slice_audit` BEFORE unsealing `sealed_test.jsonl`.",
         "",
@@ -462,6 +462,9 @@ def run_cloud_adaption(
     api_key: str,
     estimate_only: bool = False,
     reuse_run_id: str | None = None,
+    reuse_train_raw_id: str | None = None,
+    reuse_train_adapt_src_id: str | None = None,
+    reuse_adapted_dataset_id: str | None = None,
     idempotency_prefix: str = "labeldose-v1",
     skip_custom_eval: bool = False,
     run_val_benchmark: bool = True,
@@ -485,6 +488,17 @@ def run_cloud_adaption(
         train_sft_path=prep["train_sft_path"],
         idempotency_prefix=idempotency_prefix,
     )
+
+    existing_state: dict[str, Any] = {}
+    if state_path.is_file():
+        try:
+            with open(state_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    existing_state = loaded
+        except Exception:
+            existing_state = {}
+    existing_cloud = dict(existing_state.get("cloud_run") or {})
 
     client = Adaption(api_key=api_key)
 
@@ -510,132 +524,179 @@ def run_cloud_adaption(
             "train_row_count": prep["train_validation"]["row_count"],
             "val_row_count": prep["val_validation"]["row_count"],
         },
-        "cloud_run": {},
+        "cloud_run": dict(existing_cloud) if reuse_run_id else {},
     }
 
-    # 2. Upload raw dataset (for guaranteed numeric/verbatim integrity) + adapt source copy
-    print("[M3 Cloud] Uploading raw SFT dataset (processing_mode='raw')...")
-    raw_up = client.datasets.upload_file(
-        prep["train_sft_path"],
-        name="labeldose-train-raw",
-        processing_mode="raw",
-        column_mapping={"prompt": "prompt", "completion": "completion"},
+    resolved_raw_id = reuse_train_raw_id or (existing_cloud.get("train_raw_id") if reuse_run_id else None)
+    resolved_adapt_src_id = reuse_train_adapt_src_id or (
+        existing_cloud.get("train_adapt_src_id") if reuse_run_id else None
     )
-    train_raw_id = raw_up.dataset_id
-    raw_status = client.datasets.wait_for_completion(train_raw_id)
-    if raw_status.status != "succeeded":
-        raise RuntimeError(f"Raw dataset {train_raw_id} failed: {raw_status}")
-
-    print("[M3 Cloud] Uploading Adaptive Data source dataset (processing_mode='adapt')...")
-    adapt_up = client.datasets.upload_file(
-        prep["train_sft_path"],
-        name="labeldose-train-adapt-src",
-        processing_mode="adapt",
-    )
-    train_adapt_src_id = adapt_up.dataset_id
-
-    # 3. Mandatory estimate=True preview before spending credits
-    print("[M3 Cloud] Running datasets.adapt(..., estimate=True) credit preview...")
-    est_resp = client.datasets.adapt(
-        train_adapt_src_id,
-        **payloads["adapt_estimate"],
-    )
-    est_dict = est_resp.model_dump() if hasattr(est_resp, "model_dump") else dict(est_resp)
-    state["cloud_run"]["train_raw_id"] = train_raw_id
-    state["cloud_run"]["train_adapt_src_id"] = train_adapt_src_id
-    state["cloud_run"]["adapt_estimate"] = est_dict
-    state["visualize_checklist"] = _build_visualize_checklist(
-        train_raw_id=train_raw_id,
-        adapted_dataset_id=train_adapt_src_id,
-    )
-
-    if estimate_only:
-        state["cloud_training_status"] = "estimate_completed"
-        _write_json(state_path, state)
-        write_r4_pending_actions_md(r4_md_path, state=state)
-        print(
-            f"[M3 Estimate] estimated_credits={est_dict.get('estimated_credits_consumed')}, "
-            f"estimated_minutes={est_dict.get('estimated_minutes')}"
-        )
-        return {"state": state}
-
-    # 4. Execute datasets.adapt + wait_for_completion + get_evaluation
-    print("[M3 Cloud] Running datasets.adapt(..., estimate=False)...")
-    adapt_resp = client.datasets.adapt(
-        train_adapt_src_id,
-        **payloads["adapt_run"],
-    )
-    adapted_dataset_id = adapt_resp.dataset_id or train_adapt_src_id
-    adapt_status = client.datasets.wait_for_completion(adapted_dataset_id)
-    if adapt_status.status != "succeeded":
-        raise RuntimeError(f"datasets.adapt failed for {adapted_dataset_id}: {adapt_status}")
-
-    eval_resp = client.datasets.wait_for_evaluation(adapted_dataset_id)
-    eval_dict = eval_resp.model_dump() if hasattr(eval_resp, "model_dump") else str(eval_resp)
-    state["cloud_run"]["adapted_dataset_id"] = adapted_dataset_id
-    state["cloud_run"]["adapt_evaluation"] = eval_dict
-
-    if not skip_custom_eval:
-        print("[M3 Cloud] Creating custom-rubric evaluation on adapted dataset...")
-        ce = client.datasets.custom_evals.create(
-            adapted_dataset_id,
-            judge_prompt=VAL_CUSTOM_EVAL_RUBRIC,
-            name="labeldose-clinical-grounding-rubric",
-        )
-        state["cloud_run"]["custom_eval"] = _poll_custom_eval(client, adapted_dataset_id, ce.id)
-
-    # 5. Mandatory post-adapt download integrity gate
-    print("[M3 Cloud] Downloading adapted dataset for mandatory integrity gate...")
-    adapted_dl_path = staging_dir / "adapted_train_download.jsonl"
-    with client.datasets.with_streaming_response.download(
-        adapted_dataset_id, file_format="jsonl"
-    ) as dl_resp:
-        dl_resp.stream_to_file(adapted_dl_path)
-
-    filtered_adapted_path = staging_dir / "filtered_adapted_sft.jsonl"
-    gate = verify_adapted_dataset_integrity(
-        adapted_dl_path,
-        train_rows,
-        filtered_output_path=filtered_adapted_path,
-    )
-    state["cloud_run"]["post_adapt_integrity_gate"] = gate
-
-    if gate["gate_passed"]:
-        if gate["integrity_pass_rate"] >= 0.9999:
-            selected_dataset_id = adapted_dataset_id
-        else:
-            # Upload filtered clean subset as raw so zero corrupted rows enter SFT
-            filt_up = client.datasets.upload_file(
-                filtered_adapted_path,
-                name="labeldose-train-adapted-filtered",
-                processing_mode="raw",
-                column_mapping={"prompt": "prompt", "completion": "completion"},
-            )
-            filt_status = client.datasets.wait_for_completion(filt_up.dataset_id)
-            selected_dataset_id = (
-                filt_up.dataset_id if filt_status.status == "succeeded" else train_raw_id
-            )
-    else:
-        print(
-            f"[M3 Cloud] Integrity gate below threshold ({gate['integrity_pass_rate']:.2%} < 98%). "
-            f"Falling back to train_raw_id={train_raw_id} while preserving adapt/eval evidence."
-        )
-        selected_dataset_id = train_raw_id
-
-    state["cloud_run"]["selected_dataset_id"] = selected_dataset_id
-
-    # 6. AutoScientist hyperparam recommendation + create (or resume)
-    rec = client.autoscientist.recommend_hyperparams(
-        dataset_id=selected_dataset_id,
-        model=BASE_MODEL_ID,
-    )
-    state["cloud_run"]["recommended_hyperparams"] = (
-        rec.model_dump() if hasattr(rec, "model_dump") else str(rec)
+    resolved_adapted_id = reuse_adapted_dataset_id or (
+        existing_cloud.get("adapted_dataset_id") if reuse_run_id else None
     )
 
     if reuse_run_id:
+        print(f"[M3 Cloud] Reusing AutoScientist run {reuse_run_id}...")
         run = client.autoscientist.get(reuse_run_id)
+        train_raw_id = resolved_raw_id
+        train_adapt_src_id = resolved_adapt_src_id
+        adapted_dataset_id = resolved_adapted_id
+        selected_dataset_id = (
+            existing_cloud.get("selected_dataset_id")
+            or getattr(run, "dataset_id", None)
+            or train_raw_id
+        )
+        state["cloud_run"]["train_raw_id"] = train_raw_id
+        state["cloud_run"]["train_adapt_src_id"] = train_adapt_src_id
+        state["cloud_run"]["adapted_dataset_id"] = adapted_dataset_id
+        state["cloud_run"]["selected_dataset_id"] = selected_dataset_id
+        state["cloud_run"]["autoscientist_run_id"] = run.id
     else:
+        # 2. Upload raw dataset (for guaranteed numeric/verbatim integrity) + adapt source copy
+        if resolved_raw_id:
+            print(f"[M3 Cloud] Reusing existing raw dataset train_raw_id={resolved_raw_id}...")
+            train_raw_id = resolved_raw_id
+        else:
+            print("[M3 Cloud] Uploading raw SFT dataset (processing_mode='raw')...")
+            raw_up = client.datasets.upload_file(
+                prep["train_sft_path"],
+                name="labeldose-train-raw",
+                processing_mode="raw",
+                column_mapping={"prompt": "prompt", "completion": "completion"},
+            )
+            train_raw_id = raw_up.dataset_id
+            raw_status = client.datasets.wait_for_completion(train_raw_id)
+            if raw_status.status != "succeeded":
+                raise RuntimeError(f"Raw dataset {train_raw_id} failed: {raw_status}")
+
+        state["cloud_run"]["train_raw_id"] = train_raw_id
+
+        if resolved_adapted_id:
+            train_adapt_src_id = resolved_adapt_src_id
+            adapted_dataset_id = resolved_adapted_id
+            state["cloud_run"]["train_adapt_src_id"] = train_adapt_src_id
+            state["cloud_run"]["adapted_dataset_id"] = adapted_dataset_id
+        else:
+            if resolved_adapt_src_id:
+                print(
+                    f"[M3 Cloud] Reusing existing adapt source dataset train_adapt_src_id={resolved_adapt_src_id}..."
+                )
+                train_adapt_src_id = resolved_adapt_src_id
+            else:
+                print("[M3 Cloud] Uploading Adaptive Data source dataset (processing_mode='adapt')...")
+                adapt_up = client.datasets.upload_file(
+                    prep["train_sft_path"],
+                    name="labeldose-train-adapt-src",
+                    processing_mode="adapt",
+                )
+                train_adapt_src_id = adapt_up.dataset_id
+
+            # 3. Mandatory estimate=True preview before spending credits
+            print("[M3 Cloud] Running datasets.adapt(..., estimate=True) credit preview...")
+            est_resp = client.datasets.adapt(
+                train_adapt_src_id,
+                **payloads["adapt_estimate"],
+            )
+            est_dict = est_resp.model_dump() if hasattr(est_resp, "model_dump") else dict(est_resp)
+            state["cloud_run"]["train_adapt_src_id"] = train_adapt_src_id
+            state["cloud_run"]["adapt_estimate"] = est_dict
+            state["visualize_checklist"] = _build_visualize_checklist(
+                train_raw_id=train_raw_id,
+                adapted_dataset_id=train_adapt_src_id,
+            )
+
+            if estimate_only:
+                state["cloud_training_status"] = "estimate_completed"
+                _write_json(state_path, state)
+                write_r4_pending_actions_md(r4_md_path, state=state)
+                print(
+                    f"[M3 Estimate] estimated_credits={est_dict.get('estimated_credits_consumed')}, "
+                    f"estimated_minutes={est_dict.get('estimated_minutes')}"
+                )
+                return {"state": state}
+
+            # 4. Execute datasets.adapt + wait_for_completion + get_evaluation
+            print("[M3 Cloud] Running datasets.adapt(..., estimate=False)...")
+            adapt_resp = client.datasets.adapt(
+                train_adapt_src_id,
+                **payloads["adapt_run"],
+            )
+            adapted_dataset_id = adapt_resp.dataset_id or train_adapt_src_id
+            adapt_status = client.datasets.wait_for_completion(adapted_dataset_id)
+            if adapt_status.status != "succeeded":
+                raise RuntimeError(f"datasets.adapt failed for {adapted_dataset_id}: {adapt_status}")
+
+            eval_resp = client.datasets.wait_for_evaluation(adapted_dataset_id)
+            eval_dict = eval_resp.model_dump() if hasattr(eval_resp, "model_dump") else str(eval_resp)
+            state["cloud_run"]["adapted_dataset_id"] = adapted_dataset_id
+            state["cloud_run"]["adapt_evaluation"] = eval_dict
+
+            if not skip_custom_eval:
+                print("[M3 Cloud] Creating custom-rubric evaluation on adapted dataset...")
+                try:
+                    ce = client.datasets.custom_evals.create(
+                        adapted_dataset_id,
+                        judge_prompt=VAL_CUSTOM_EVAL_RUBRIC,
+                        name="labeldose-clinical-grounding-rubric",
+                    )
+                    ce_id = getattr(ce, "id", None) or getattr(ce, "eval_id", None) or getattr(ce, "custom_eval_id", None)
+                    if ce_id:
+                        state["cloud_run"]["custom_eval"] = _poll_custom_eval(client, adapted_dataset_id, ce_id)
+                    else:
+                        state["cloud_run"]["custom_eval"] = ce.model_dump() if hasattr(ce, "model_dump") else str(ce)
+                except Exception as exc:
+                    print(f"[M3 Cloud] Warning: custom_eval skipped due to error: {exc}")
+                    state["cloud_run"]["custom_eval"] = {"error": str(exc)}
+
+        # 5. Mandatory post-adapt download integrity gate
+        print("[M3 Cloud] Downloading adapted dataset for mandatory integrity gate...")
+        adapted_dl_path = staging_dir / "adapted_train_download.jsonl"
+        with client.datasets.with_streaming_response.download(
+            adapted_dataset_id, file_format="jsonl"
+        ) as dl_resp:
+            dl_resp.stream_to_file(adapted_dl_path)
+
+        filtered_adapted_path = staging_dir / "filtered_adapted_sft.jsonl"
+        gate = verify_adapted_dataset_integrity(
+            adapted_dl_path,
+            train_rows,
+            filtered_output_path=filtered_adapted_path,
+        )
+        state["cloud_run"]["post_adapt_integrity_gate"] = gate
+
+        if gate["gate_passed"]:
+            if gate["integrity_pass_rate"] >= 0.9999:
+                selected_dataset_id = adapted_dataset_id
+            else:
+                # Upload filtered clean subset as raw so zero corrupted rows enter SFT
+                filt_up = client.datasets.upload_file(
+                    filtered_adapted_path,
+                    name="labeldose-train-adapted-filtered",
+                    processing_mode="raw",
+                    column_mapping={"prompt": "prompt", "completion": "completion"},
+                )
+                filt_status = client.datasets.wait_for_completion(filt_up.dataset_id)
+                selected_dataset_id = (
+                    filt_up.dataset_id if filt_status.status == "succeeded" else train_raw_id
+                )
+        else:
+            print(
+                f"[M3 Cloud] Integrity gate below threshold ({gate['integrity_pass_rate']:.2%} < 98%). "
+                f"Falling back to train_raw_id={train_raw_id} while preserving adapt/eval evidence."
+            )
+            selected_dataset_id = train_raw_id
+
+        state["cloud_run"]["selected_dataset_id"] = selected_dataset_id
+
+        # 6. AutoScientist hyperparam recommendation + create (or resume)
+        rec = client.autoscientist.recommend_hyperparams(
+            dataset_id=selected_dataset_id,
+            model=BASE_MODEL_ID,
+        )
+        state["cloud_run"]["recommended_hyperparams"] = (
+            rec.model_dump() if hasattr(rec, "model_dump") else str(rec)
+        )
+
         matching_active = next(
             (
                 r
@@ -650,14 +711,17 @@ def run_cloud_adaption(
             run = matching_active
         else:
             as_params = dict(payloads["autoscientist_create"])
+            as_params.pop("column_mapping", None)
             run = client.autoscientist.create(
                 dataset_id=selected_dataset_id,
                 **as_params,
             )
+        state["cloud_run"]["autoscientist_run_id"] = run.id
 
     print(f"[M3 Cloud] Waiting for AutoScientist run {run.id}...")
     final_run = client.autoscientist.wait_for_completion(run.id)
     run_dict = final_run.model_dump() if hasattr(final_run, "model_dump") else str(final_run)
+    state["cloud_run"]["autoscientist_run_id"] = final_run.id
     state["cloud_run"]["autoscientist_run"] = run_dict
     state["visualize_checklist"] = _build_visualize_checklist(
         train_raw_id=train_raw_id,
@@ -751,6 +815,24 @@ def main() -> None:
         help="Resume polling/exporting an existing AutoScientist run ID.",
     )
     parser.add_argument(
+        "--train-raw-id",
+        type=str,
+        default=None,
+        help="Optional already-uploaded raw dataset ID to record/reuse.",
+    )
+    parser.add_argument(
+        "--train-adapt-src-id",
+        type=str,
+        default=None,
+        help="Optional already-uploaded adapt source dataset ID to record/reuse.",
+    )
+    parser.add_argument(
+        "--adapted-dataset-id",
+        type=str,
+        default=None,
+        help="Optional already-completed adapted dataset ID to record/reuse.",
+    )
+    parser.add_argument(
         "--idempotency-prefix",
         type=str,
         default="labeldose-v1",
@@ -792,6 +874,9 @@ def main() -> None:
         api_key=api_key,
         estimate_only=args.estimate_only,
         reuse_run_id=args.reuse_run_id,
+        reuse_train_raw_id=args.train_raw_id,
+        reuse_train_adapt_src_id=args.train_adapt_src_id,
+        reuse_adapted_dataset_id=args.adapted_dataset_id,
         idempotency_prefix=args.idempotency_prefix,
         skip_custom_eval=args.skip_custom_eval,
         run_val_benchmark=not args.skip_val_benchmark,

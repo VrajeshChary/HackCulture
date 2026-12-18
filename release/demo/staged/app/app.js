@@ -540,7 +540,7 @@
 
     const condLabels = {
       simple_domain_method: "Rule Baseline (Regex)",
-      well_prompted_base: "Well-Prompted Base (Qwen3.5-0.8B)",
+      well_prompted_base: "Well-Prompted Base (Qwen3.5-2B)",
       adapted_model: "Adapted Model (Raw LoRA)",
       complete_application: "LabelDose (Adapted + Guardrails)",
     };

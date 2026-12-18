@@ -1,8 +1,8 @@
 {
-  "staged_at": "2026-12-15T12:25:59Z",
+  "staged_at": "2026-12-18T11:35:15Z",
   "target": "demo_space_docker",
-  "adapter_checkpoint_status": "replay_and_base_only_pending_adaption_export",
-  "file_count": 38,
+  "adapter_checkpoint_status": "staged_from_local_checkpoint",
+  "file_count": 49,
   "files": [
     {
       "path": "Dockerfile",
@@ -11,13 +11,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 1256,
-      "sha256": "c2f5be0981560749b57c5c0cc9459bf408c590d3098ebe5f7a9e6c5d181c1ea3"
+      "bytes": 1254,
+      "sha256": "005d9f12302caa2050b1047965f19f5cee64a6a53c13873686ef6d78d251588d"
     },
     {
       "path": "WALKTHROUGH_90S.md",
-      "bytes": 3898,
-      "sha256": "aec26b3dad51c32c8462db6102d9fec649e10feb3368dd49b533d63c180b23db"
+      "bytes": 3892,
+      "sha256": "21042b83dc59317f0b07066102ea8eff7c2bf51e58371212833041d2aec0c254"
     },
     {
       "path": "pyproject.toml",
@@ -41,8 +41,8 @@
     },
     {
       "path": "results/benchmark_results.json",
-      "bytes": 30007,
-      "sha256": "e90dd797b96f8a51b3a84ffe6559ceda49ad535b0257cd774b6613694f44f0ed"
+      "bytes": 42375,
+      "sha256": "e71316d0889d631997e027bfa3823d15f51a46e37ecec6245212b9c7a5517f2f"
     },
     {
       "path": "results/edge_case_report.json",
@@ -51,8 +51,8 @@
     },
     {
       "path": "results/predictions/showcase_replay.json",
-      "bytes": 81028,
-      "sha256": "59fced281839d529ff854b80e2236820f3bcf463fb9c4f7249df257e0d097560"
+      "bytes": 102987,
+      "sha256": "811b5d60b3ec54d9942f420efca8086755fcda63f26ab417deaae902d4d54eed"
     },
     {
       "path": "src/labeldose/__init__.py",
@@ -71,13 +71,13 @@
     },
     {
       "path": "src/labeldose/adaption_pipeline/prepare_upload.py",
-      "bytes": 16809,
-      "sha256": "e1154c5d552b65eaf86bc4bce268bf3b899982acef41b60f8a34671c1b64ccbf"
+      "bytes": 16819,
+      "sha256": "8bf9a7b8a8543afbc4c55b37ba87d56872bca4332665766af0d4665f84623e84"
     },
     {
       "path": "src/labeldose/adaption_pipeline/run_adaption.py",
-      "bytes": 33832,
-      "sha256": "d1180f4b5d69016524d99fac8da7d93714da6fbeb7a3bda01f8236a29db8b3d9"
+      "bytes": 38401,
+      "sha256": "55d49cc1efee36cadc6f7c572ef7429a1cd96b6869816e8ba0ee5dae428bc9fa"
     },
     {
       "path": "src/labeldose/adaption_pipeline/val_error_slice_audit.py",
@@ -91,8 +91,8 @@
     },
     {
       "path": "src/labeldose/api/server.py",
-      "bytes": 41537,
-      "sha256": "12bdf213078a2d5989af4963bdddc5ed03af8ea97a7d9dfd6bfecf71982d1554"
+      "bytes": 41599,
+      "sha256": "3eef8f4d384104d278117e7840ce83a1cd59900a500830149707628e1f5f4d55"
     },
     {
       "path": "src/labeldose/baselines/__init__.py",
@@ -161,13 +161,13 @@
     },
     {
       "path": "src/labeldose/inference.py",
-      "bytes": 12953,
-      "sha256": "f040438bde4683e6221607a27d4c2c3cb4d7b93cf7e2b8a94e18268f21a75ee7"
+      "bytes": 12949,
+      "sha256": "5bd5bf180ee71ef49c4126718a51aee153a019317b1da064bb28131907b2a6bf"
     },
     {
       "path": "src/labeldose/prompts.py",
-      "bytes": 8524,
-      "sha256": "efb64298b69ebe5ca34c577532c53e89995d63b084c56c2f3dcd74dadd0f7c1b"
+      "bytes": 8559,
+      "sha256": "3556b05af192faf295e527c0bc9d91538f55bff90ef5056c7b6b5e35e6c4d6d9"
     },
     {
       "path": "src/labeldose/schemas.py",
@@ -181,18 +181,73 @@
     },
     {
       "path": "app/app.js",
-      "bytes": 29447,
-      "sha256": "2c637edf3555efc6af7a92bba79d61ef60a6d5e8751dba3d779119eb9e6ee63b"
+      "bytes": 29445,
+      "sha256": "39153f46fbe206c53533709bbeca2fdd9cf8fc20e6061241a3c9f8162d52ca11"
     },
     {
       "path": "app/index.html",
-      "bytes": 17810,
-      "sha256": "a0095e4fbdea0b1ce082f6b92ceeaaf48f3282f5a6ffd783e0f9c16897ad69ef"
+      "bytes": 17800,
+      "sha256": "7abefe959c531ffeacdaf7ccee61cc37d4cacbe44b00a973bdee203bb412f76c"
     },
     {
       "path": "app/styles.css",
       "bytes": 17342,
       "sha256": "928552e212a437065200ae5d54b8fbbaceac60cd5926b901713162a365f6fcd6"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/adapter_config.json",
+      "bytes": 10269,
+      "sha256": "4060ed031aed26bd31c3458aa99b03893a834e440d70a6ce351f6ab149812f9f"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/adapter_model.safetensors",
+      "bytes": 87322136,
+      "sha256": "d899b44fa75d0641d16c6c387fe9d715664425ec58458df0dbb4dc79090b4fcf"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/chat_template.jinja",
+      "bytes": 7650,
+      "sha256": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/config.json",
+      "bytes": 2734,
+      "sha256": "7446e4638c45e85ad260366e5dac7842a5168aa057068c474cff61e0c6bbae63"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/preprocessor_config.json",
+      "bytes": 443,
+      "sha256": "3a159dfec9978a186a72ba085e0ad6a050f3968d8b364218d7bd13f5c89381f2"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/processor_config.json",
+      "bytes": 1191,
+      "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/README.md",
+      "bytes": 5101,
+      "sha256": "39b1d1b5cdaadeeba32d56a141867432c349fd703d1b934cc99f616fc6e2e092"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/special_tokens_map.json",
+      "bytes": 325,
+      "sha256": "b29440bc6626015f7fa12f476d4dc197bb55ae3a17b1b736d436166746708c10"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/tokenizer.json",
+      "bytes": 19989325,
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/tokenizer_config.json",
+      "bytes": 1192,
+      "sha256": "00c0a0c2700bb5f6b600311294743cfe0a0f76afbe14458241340da426e935e2"
+    },
+    {
+      "path": "checkpoints/labeldose_lora/trainer_state.json",
+      "bytes": 15342,
+      "sha256": "c69a6be1a85b64fe82419897740bcd9c91fe9a0d6d6395a18ffcee8d81f1e0d3"
     }
   ]
 }

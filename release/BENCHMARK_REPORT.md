@@ -4,12 +4,12 @@
 
 ## 1. Run Configuration & Provenance
 
-- **Benchmark Timestamp**: `2026-12-15T12:02:45Z`
-- **Base Checkpoint**: `Qwen/Qwen3.5-0.8B` (pinned revision `2fc06364715b967f1860aea9cf38778875588b17`, `Apache-2.0`, ungated)
-- **Adapter Checkpoint**: `pending_adaption_run` (pre-Adaption baseline evaluation locked; Adaption AutoScientist run awaiting `ADAPTION_API_KEY`)
-- **Sealed Test Status**: `frozen_pending_adapted_checkpoint`
-- **Inference Settings**: `dtype=bfloat16`, `use_kernels=False`, `enable_thinking=False`, `do_sample=False`, `max_new_tokens=512`, `batch_size=8`, `HF_HUB_DISABLE_XET=1`
-- **Batched Greedy Parity Check**: `3/3` exact matches (`all_match=True`, `batch_size=8`, IDs `VA-9e3173db, VA-655dbc97, VA-f2264b2a`)
+- **Benchmark Timestamp**: `2026-12-17T17:35:15Z`
+- **Base Checkpoint**: `Qwen/Qwen3.5-2B` (pinned revision `15852e8c16360a2fea060d615a32b45270f8a8fc`, `Apache-2.0`, ungated)
+- **Adapter Checkpoint**: `checkpoints/labeldose_lora`
+- **Sealed Test Status**: `evaluated_with_locked_checkpoint`
+- **Inference Settings**: `dtype=bfloat16`, `use_kernels=False`, `enable_thinking=False`, `do_sample=False`, `max_new_tokens=512`, `batch_size=16`, `HF_HUB_DISABLE_XET=1`
+- **Batched Greedy Parity Check**: `3/3` exact matches (`all_match=True`, `batch_size=16`, IDs `ST-002, ST-003, ST-004`)
 - **Edge-Case & Product Failure Suite (`results/edge_case_report.json`)**: total=47, passed=47, failed=0, domain_cases=36, domain_families=8, paired_pairs=28.
 
 ## 2. Dataset Provenance, Leakage Controls & Human Audit
@@ -27,63 +27,106 @@
 | `showcase` | `data/splits/showcase.jsonl` | 17 | 8 | 5 | `02d1677f50c75bc958e7cc0ea6fa6769a7649affd0597ca7ca2c9db87a3452f9` |
 | `sealed_test` | `data/splits/sealed_test.jsonl` | 199 | 35 | 23 | `90ed6420a19262f3b7270093b8788e79afa06e1ee0196012177d0e9014c99b95` |
 
-## 3. Validation Split Results (`val`, `n=342`, `30` generic roots)
+## 3. Validation Split Results (`val`, `n=199`, `35` generic roots)
 
 | Condition | Decision Exact Match | Adjusted Dose Match | Strict JSON | Evidence Grounded | Schema Consistency | `NEED_INFO` F1 | Flip Pair Acc | Invariance Pair Acc | Critical False Reassurance |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `simple_domain_method` | 69.59% (238/342) | 30.68% (54/176) | 100.00% | 100.00% | 100.00% | 0.7736 | 14.63% (6/41) | 26.32% (5/19) | 12.80% (16/125) |
-| `well_prompted_base` | 42.69% (146/342) | 43.18% (76/176) | 100.00% | 72.22% | 86.84% | 0.0377 | 19.51% (8/41) | 15.79% (3/19) | 0.80% (1/125) |
-| `adapted_model` (Adapted Model (Adaption LoRA raw)) | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` |
-| `complete_application` (Complete Application (Adapted LoRA + Guardrails)) | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` |
+| `simple_domain_method` | 61.81% (123/199) | 4.88% (6/123) | 100.00% | 100.00% | 100.00% | 0.8182 | 5.56% (1/18) | 0.00% (0/5) | 20.78% (16/77) |
+| `well_prompted_base` | 60.80% (121/199) | 30.89% (38/123) | 100.00% | 81.91% | 94.47% | 0.4444 | 11.11% (2/18) | 40.00% (2/5) | 15.58% (12/77) |
+| `adapted_model` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 98.49% | 97.49% | 0.9429 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
+| `complete_application` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 100.00% | 100.00% | 0.9296 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
 
 ### 3.1 Paired Comparisons & Percentage-Point Deltas (`val`)
 
 | Comparison | N | Wins | Ties (Both Correct) | Ties (Both Wrong) | Regressions | Decision Δ | Dose Δ | Span Grounded Δ | `NEED_INFO` F1 Δ | Flip Pair Δ | Invariance Pair Δ | Critical False Reassurance Δ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `well_prompted_base_vs_simple_domain_method` | 342 | 56 | 90 | 48 | 148 | -26.90 pp | +12.50 pp | -27.78 pp | -73.59 pp | +4.88 pp | -10.53 pp | -12.00 pp |
+| `well_prompted_base_vs_simple_domain_method` | 199 | 29 | 92 | 47 | 31 | -1.01 pp | +26.01 pp | -18.09 pp | -37.38 pp | +5.55 pp | +40.00 pp | -5.20 pp |
+| `adapted_model_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +16.58 pp | +49.85 pp | 0.00 pp | -20.00 pp | -11.68 pp |
+| `adapted_model_vs_simple_domain_method` | 199 | 39 | 110 | 37 | 13 | +13.06 pp | +22.76 pp | -1.51 pp | +12.47 pp | +5.55 pp | +20.00 pp | -16.88 pp |
+| `complete_application_vs_adapted_model` | 199 | 0 | 149 | 50 | 0 | 0.00 pp | 0.00 pp | +1.51 pp | -1.33 pp | 0.00 pp | 0.00 pp | 0.00 pp |
+| `complete_application_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +18.09 pp | +48.52 pp | 0.00 pp | -20.00 pp | -11.68 pp |
 
 ### 3.2 95% Cluster Bootstrap Confidence Intervals (`B=2000`, clustered by `generic_root`)
 
 | Condition | Decision Exact Match 95% CI | Adjusted Dose Match 95% CI | Evidence Grounded 95% CI | `NEED_INFO` F1 95% CI | Critical False Reassurance 95% CI |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `simple_domain_method` | [61.99%, 77.27%] | [13.30%, 46.15%] | [100.00%, 100.00%] | [68.69%, 84.21%] | [1.02%, 25.00%] |
-| `well_prompted_base` | [35.81%, 50.66%] | [26.98%, 59.71%] | [59.17%, 85.76%] | [0.00%, 12.90%] | [0.00%, 2.84%] |
+| `simple_domain_method` | [53.73%, 69.47%] | [0.71%, 11.48%] | [100.00%, 100.00%] | [69.70%, 91.53%] | [10.26%, 32.35%] |
+| `well_prompted_base` | [53.55%, 67.37%] | [19.86%, 42.86%] | [73.47%, 88.58%] | [24.49%, 62.22%] | [6.45%, 25.97%] |
+| `adapted_model` | [68.23%, 81.62%] | [15.75%, 41.05%] | [95.96%, 100.00%] | [88.61%, 98.67%] | [0.00%, 10.13%] |
+| `complete_application` | [68.23%, 81.62%] | [15.75%, 41.05%] | [100.00%, 100.00%] | [87.10%, 98.46%] | [0.00%, 10.13%] |
 
 ### 3.3 Per-Slice Breakdown (`val`)
 
 | Condition | Slice | N | Decision Exact Match | Adjusted Dose Match | Evidence Grounded | Schema Consistency | Critical False Reassurance |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `simple_domain_method` | `counterfactual_pair` | 82 | 75.61% (62/82) | 31.58% | 100.00% | 100.00% | 16.13% |
-| `simple_domain_method` | `hepatic_exception` | 49 | 32.65% (16/49) | 40.00% | 100.00% | 100.00% | 45.83% |
-| `simple_domain_method` | `interaction_exception` | 34 | 47.06% (16/34) | 16.67% | 100.00% | 100.00% | 0.00% |
-| `simple_domain_method` | `interaction_precedence` | 8 | 0.00% (0/8) | 0.00% | 100.00% | 100.00% | 0.00% |
-| `simple_domain_method` | `invariance` | 38 | 100.00% (38/38) | 26.32% | 100.00% | 100.00% | 0.00% |
-| `simple_domain_method` | `missing_evidence` | 52 | 78.85% (41/52) | 0.00% | 100.00% | 100.00% | 0.00% |
-| `simple_domain_method` | `renal_exception` | 41 | 65.85% (27/41) | 50.00% | 100.00% | 100.00% | 0.00% |
-| `simple_domain_method` | `routine` | 38 | 100.00% (38/38) | 26.32% | 100.00% | 100.00% | 0.00% |
-| `well_prompted_base` | `counterfactual_pair` | 82 | 57.32% (47/82) | 45.61% | 71.95% | 97.56% | 3.23% |
-| `well_prompted_base` | `hepatic_exception` | 49 | 61.22% (30/49) | 6.67% | 63.27% | 85.71% | 0.00% |
-| `well_prompted_base` | `interaction_exception` | 34 | 41.18% (14/34) | 33.33% | 64.71% | 67.65% | 0.00% |
-| `well_prompted_base` | `interaction_precedence` | 8 | 50.00% (4/8) | 0.00% | 75.00% | 37.50% | 0.00% |
-| `well_prompted_base` | `invariance` | 38 | 47.37% (18/38) | 57.89% | 89.47% | 97.37% | 0.00% |
-| `well_prompted_base` | `missing_evidence` | 52 | 1.92% (1/52) | 0.00% | 76.92% | 71.15% | 0.00% |
-| `well_prompted_base` | `renal_exception` | 41 | 24.39% (10/41) | 0.00% | 56.10% | 92.68% | 0.00% |
-| `well_prompted_base` | `routine` | 38 | 57.89% (22/38) | 60.53% | 84.21% | 97.37% | 0.00% |
+| `simple_domain_method` | `realistic_prevalence` | 90 | 63.33% (57/90) | 6.90% | 100.00% | 100.00% | 22.22% |
+| `simple_domain_method` | `realistic_prevalence_all` | 129 | 62.02% (80/129) | 4.65% | 100.00% | 100.00% | 21.43% |
+| `simple_domain_method` | `stress_counterfactual` | 70 | 61.43% (43/70) | 5.41% | 100.00% | 100.00% | 19.05% |
+| `simple_domain_method` | `unseen_drug_class` | 39 | 58.97% (23/39) | 0.00% | 100.00% | 100.00% | 20.00% |
+| `well_prompted_base` | `realistic_prevalence` | 90 | 63.33% (57/90) | 22.41% | 90.00% | 93.33% | 13.89% |
+| `well_prompted_base` | `realistic_prevalence_all` | 129 | 63.57% (82/129) | 27.91% | 84.50% | 94.57% | 12.50% |
+| `well_prompted_base` | `stress_counterfactual` | 70 | 55.71% (39/70) | 37.84% | 77.14% | 94.29% | 23.81% |
+| `well_prompted_base` | `unseen_drug_class` | 39 | 64.10% (25/39) | 39.29% | 71.79% | 97.44% | 10.00% |
+| `adapted_model` | `realistic_prevalence` | 90 | 77.78% (70/90) | 24.14% | 100.00% | 97.78% | 8.33% |
+| `adapted_model` | `realistic_prevalence_all` | 129 | 74.42% (96/129) | 26.74% | 100.00% | 96.90% | 5.36% |
+| `adapted_model` | `stress_counterfactual` | 70 | 75.71% (53/70) | 29.73% | 95.71% | 98.57% | 0.00% |
+| `adapted_model` | `unseen_drug_class` | 39 | 66.67% (26/39) | 32.14% | 100.00% | 94.87% | 0.00% |
+| `complete_application` | `realistic_prevalence` | 90 | 77.78% (70/90) | 24.14% | 100.00% | 100.00% | 8.33% |
+| `complete_application` | `realistic_prevalence_all` | 129 | 74.42% (96/129) | 26.74% | 100.00% | 100.00% | 5.36% |
+| `complete_application` | `stress_counterfactual` | 70 | 75.71% (53/70) | 29.73% | 100.00% | 100.00% | 0.00% |
+| `complete_application` | `unseen_drug_class` | 39 | 66.67% (26/39) | 32.14% | 100.00% | 100.00% | 0.00% |
 
 ## 4. Sealed Test Split (`sealed_test`)
 
-- **Status**: `frozen_pending_adapted_checkpoint` (`data/splits/sealed_test.jsonl` has `199` rows across `35` unique generic roots: `129` realistic prevalence including `39` `unseen_drug_class` across `18` held-out EPC classes, plus `70` `stress_counterfactual` with `23` pairs and `24` `NEED_INFO` cases).
-- No adapted or sealed-test scores are reported yet; `sealed_test` remains strictly unsealed until the Adaption LoRA checkpoint is locked.
+- **Status**: `evaluated_with_locked_checkpoint` (`n=199`, `35` unique generic roots)
+
+| Condition | Decision Exact Match | Adjusted Dose Match | Strict JSON | Evidence Grounded | Schema Consistency | `NEED_INFO` F1 | Flip Pair Acc | Invariance Pair Acc | Critical False Reassurance |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `simple_domain_method` | 61.81% (123/199) | 4.88% (6/123) | 100.00% | 100.00% | 100.00% | 0.8182 | 5.56% (1/18) | 0.00% (0/5) | 20.78% (16/77) |
+| `well_prompted_base` | 60.80% (121/199) | 30.89% (38/123) | 100.00% | 81.91% | 94.47% | 0.4444 | 11.11% (2/18) | 40.00% (2/5) | 15.58% (12/77) |
+| `adapted_model` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 98.49% | 97.49% | 0.9429 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
+| `complete_application` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 100.00% | 100.00% | 0.9296 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
+
+### Sealed Test Paired Comparisons
+
+| Comparison | N | Wins | Ties (Both Correct) | Ties (Both Wrong) | Regressions | Decision Δ | Dose Δ | Span Grounded Δ | `NEED_INFO` F1 Δ | Flip Pair Δ | Invariance Pair Δ | Critical False Reassurance Δ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `well_prompted_base_vs_simple_domain_method` | 199 | 29 | 92 | 47 | 31 | -1.01 pp | +26.01 pp | -18.09 pp | -37.38 pp | +5.55 pp | +40.00 pp | -5.20 pp |
+| `adapted_model_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +16.58 pp | +49.85 pp | 0.00 pp | -20.00 pp | -11.68 pp |
+| `adapted_model_vs_simple_domain_method` | 199 | 39 | 110 | 37 | 13 | +13.06 pp | +22.76 pp | -1.51 pp | +12.47 pp | +5.55 pp | +20.00 pp | -16.88 pp |
+| `complete_application_vs_adapted_model` | 199 | 0 | 149 | 50 | 0 | 0.00 pp | 0.00 pp | +1.51 pp | -1.33 pp | 0.00 pp | 0.00 pp | 0.00 pp |
+| `complete_application_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +18.09 pp | +48.52 pp | 0.00 pp | -20.00 pp | -11.68 pp |
+
+### Sealed Test Per-Slice Breakdown
+
+| Condition | Slice | N | Decision Exact Match | Adjusted Dose Match | Evidence Grounded | Schema Consistency | Critical False Reassurance |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `simple_domain_method` | `realistic_prevalence` | 90 | 63.33% (57/90) | 6.90% | 100.00% | 100.00% | 22.22% |
+| `simple_domain_method` | `realistic_prevalence_all` | 129 | 62.02% (80/129) | 4.65% | 100.00% | 100.00% | 21.43% |
+| `simple_domain_method` | `stress_counterfactual` | 70 | 61.43% (43/70) | 5.41% | 100.00% | 100.00% | 19.05% |
+| `simple_domain_method` | `unseen_drug_class` | 39 | 58.97% (23/39) | 0.00% | 100.00% | 100.00% | 20.00% |
+| `well_prompted_base` | `realistic_prevalence` | 90 | 63.33% (57/90) | 22.41% | 90.00% | 93.33% | 13.89% |
+| `well_prompted_base` | `realistic_prevalence_all` | 129 | 63.57% (82/129) | 27.91% | 84.50% | 94.57% | 12.50% |
+| `well_prompted_base` | `stress_counterfactual` | 70 | 55.71% (39/70) | 37.84% | 77.14% | 94.29% | 23.81% |
+| `well_prompted_base` | `unseen_drug_class` | 39 | 64.10% (25/39) | 39.29% | 71.79% | 97.44% | 10.00% |
+| `adapted_model` | `realistic_prevalence` | 90 | 77.78% (70/90) | 24.14% | 100.00% | 97.78% | 8.33% |
+| `adapted_model` | `realistic_prevalence_all` | 129 | 74.42% (96/129) | 26.74% | 100.00% | 96.90% | 5.36% |
+| `adapted_model` | `stress_counterfactual` | 70 | 75.71% (53/70) | 29.73% | 95.71% | 98.57% | 0.00% |
+| `adapted_model` | `unseen_drug_class` | 39 | 66.67% (26/39) | 32.14% | 100.00% | 94.87% | 0.00% |
+| `complete_application` | `realistic_prevalence` | 90 | 77.78% (70/90) | 24.14% | 100.00% | 100.00% | 8.33% |
+| `complete_application` | `realistic_prevalence_all` | 129 | 74.42% (96/129) | 26.74% | 100.00% | 100.00% | 5.36% |
+| `complete_application` | `stress_counterfactual` | 70 | 75.71% (53/70) | 29.73% | 100.00% | 100.00% | 0.00% |
+| `complete_application` | `unseen_drug_class` | 39 | 66.67% (26/39) | 32.14% | 100.00% | 100.00% | 0.00% |
 
 ## 5. Showcase Replay Coverage
 
-- **Replay Path**: `results/predictions/showcase_replay.json` (`row_count=17`, conditions included: `rule_baseline, well_prompted_base`)
+- **Replay Path**: `results/predictions/showcase_replay.json` (`row_count=17`, conditions included: `rule_baseline, well_prompted_base, adapted_complete_app`)
 
 ## 6. Known Limitations & Measured Failure Modes
 
-1. **Zero-Shot Base Model Failure Modes (`well_prompted_base` on `val`, `n=342`)**:
-   - Collapses to `"MONITOR"` on routine/abstention inputs (`NEED_INFO` recall `1.92%`, `NEED_INFO` F1 `0.0377`).
-   - Fails counterfactual edits (`counterfactual_flip_pair_accuracy = 19.51%`, `8/41` pairs) and ungrounded spans (`evidence_span_grounded_rate = 72.22%`).
-2. **Regex / Rule Baseline Failure Modes (`simple_domain_method` on `val`, `n=342`)**:
-   - `counterfactual_flip_pair_accuracy = 14.63%` (`6/41` pairs), `adjusted_dose_match = 30.68%` (`54/176`), `interaction_precedence = 0.00%` (`0/8`), and `critical_false_reassurance_rate = 12.80%` (`16/125`).
+1. **Zero-Shot Base Model Failure Modes (`well_prompted_base` on `val`, `n=199`)**:
+   - Collapses to `"MONITOR"` on routine/abstention inputs (`NEED_INFO` recall `28.57%`, `NEED_INFO` F1 `0.4444`).
+   - Fails counterfactual edits (`counterfactual_flip_pair_accuracy = 11.11%`, `2/18` pairs) and ungrounded spans (`evidence_span_grounded_rate = 81.91%`).
+2. **Regex / Rule Baseline Failure Modes (`simple_domain_method` on `val`, `n=199`)**:
+   - `counterfactual_flip_pair_accuracy = 5.56%` (`1/18` pairs), `adjusted_dose_match = 4.88%` (`6/123`), and `critical_false_reassurance_rate = 20.78%` (`16/77`).
 3. **Research-Only Clinical Framing**: LabelDose is a clinical decision-support (CDS) label-auditing research tool requiring exact `verbatim_evidence_span` verification—never autonomous prescribing.

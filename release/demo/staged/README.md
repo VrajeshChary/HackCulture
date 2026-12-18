@@ -12,7 +12,7 @@ short_description: FDA Drug Label Renal, Hepatic & CYP Dosing Exception Resolver
 
 # LabelDose — Interactive Capability Showcase
 
-**LabelDose** adapts `Qwen/Qwen3.5-0.8B` (`revision: 2fc06364715b967f1860aea9cf38778875588b17`, `Apache-2.0`) with Adaption (`Adaptive Data` + `AutoScientist`) and deterministic label-span guardrails to resolve FDA Structured Product Labeling (SPL) renal, hepatic, and CYP/P-gp dosing exceptions.
+**LabelDose** adapts `Qwen/Qwen3.5-2B` (`revision: 15852e8c16360a2fea060d615a32b45270f8a8fc`, `Apache-2.0`) with Adaption (`Adaptive Data` + `AutoScientist`) and deterministic label-span guardrails to resolve FDA Structured Product Labeling (SPL) renal, hepatic, and CYP/P-gp dosing exceptions.
 
 ## Judge Walkthrough & Endpoints
 - `GET /health` — Live vs. Replay capability status & pinned `checkpoint_version`

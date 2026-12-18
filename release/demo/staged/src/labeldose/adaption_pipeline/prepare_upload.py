@@ -48,7 +48,6 @@ DEFAULT_AUTOSCIENTIST_PARAMS: dict[str, Any] = {
     "model": BASE_MODEL_ID,
     "training_method": "instruction",
     "data_format": "instruction",
-    "column_mapping": {"prompt": "prompt", "completion": "completion"},
     "hyperparams": {
         "training_type": "lora",
         "batch_size": "max",
@@ -64,7 +63,9 @@ VAL_CUSTOM_EVAL_RUBRIC: str = (
     "(decision, adjusted_dose, follow_up_question, verbatim_evidence_span), applies strict precedence "
     "(CONTRAINDICATED > DOSE_REDUCE > MONITOR > STANDARD, or NEED_INFO when decisive renal/hepatic/CYP "
     "evidence is missing), preserves exact label dosing regimens, and copies verbatim_evidence_span "
-    "character-for-character from the FDA SPL Excerpt without hallucination."
+    "character-for-character from the FDA SPL Excerpt without hallucination. "
+    "Score the completion on a 0 to 10 integer scale, where 10 means it fully meets all these criteria "
+    "and 0 means it meets none of them."
 )
 
 
@@ -262,22 +263,21 @@ def build_adaption_payloads(
 
 
 def _extract_prompt_and_completion(rec: dict[str, Any]) -> tuple[str | None, str | None]:
-    prompt = rec.get("prompt")
-    completion = rec.get("completion")
-    if prompt is None:
-        for alt in ("adapted_prompt", "instruction", "input"):
-            if isinstance(rec.get(alt), str):
-                prompt = rec[alt]
-                break
-    if completion is None:
-        for alt in ("adapted_completion", "response", "output"):
-            if isinstance(rec.get(alt), str):
-                completion = rec[alt]
-                break
-    return (
-        prompt if isinstance(prompt, str) else None,
-        completion if isinstance(completion, str) else None,
-    )
+    prompt: str | None = None
+    for key in ("enhanced_prompt", "adapted_prompt", "prompt", "instruction", "input"):
+        val = rec.get(key)
+        if isinstance(val, str) and val.strip():
+            prompt = val
+            break
+
+    completion: str | None = None
+    for key in ("enhanced_completion", "adapted_completion", "completion", "response", "output"):
+        val = rec.get(key)
+        if isinstance(val, str) and val.strip():
+            completion = val
+            break
+
+    return prompt, completion
 
 
 def _normalize_key_text(text: str) -> str:

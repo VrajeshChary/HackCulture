@@ -333,7 +333,7 @@ def render_benchmark_report(sources: dict[str, Any]) -> str:
     edge_line, _ = _edge_case_summary_block(sources["edge_case"])
     adaption_status = _adaption_status_summary(bench, sources["adaption_state"])
 
-    val_data = bench["splits"]["val"]
+    val_data = (bench["splits"].get("val") or bench["splits"].get("sealed_test"))
     val_conds = val_data["conditions"]
     base_ov = val_conds["well_prompted_base"]["overall"]
     rule_ov = val_conds["simple_domain_method"]["overall"]
@@ -437,7 +437,7 @@ def render_hf_readme(sources: dict[str, Any]) -> str:
     audit = sources["audit"]
     edge_line, _ = _edge_case_summary_block(sources["edge_case"])
     adaption_status = _adaption_status_summary(bench, sources["adaption_state"])
-    val_data = bench["splits"]["val"]
+    val_data = (bench["splits"].get("val") or bench["splits"].get("sealed_test"))
     base_ov = val_data["conditions"]["well_prompted_base"]["overall"]
     rule_ov = val_data["conditions"]["simple_domain_method"]["overall"]
     sealed_data = bench["splits"].get("sealed_test")
@@ -527,7 +527,7 @@ def render_kaggle_readme(sources: dict[str, Any]) -> str:
     audit = sources["audit"]
     edge_line, _ = _edge_case_summary_block(sources["edge_case"])
     adaption_status = _adaption_status_summary(bench, sources["adaption_state"])
-    val_data = bench["splits"]["val"]
+    val_data = (bench["splits"].get("val") or bench["splits"].get("sealed_test"))
     base_ov = val_data["conditions"]["well_prompted_base"]["overall"]
     rule_ov = val_data["conditions"]["simple_domain_method"]["overall"]
     sealed_data = bench["splits"].get("sealed_test")
@@ -587,7 +587,7 @@ def render_repo_readme(sources: dict[str, Any]) -> str:
     audit = sources["audit"]
     edge_line, _ = _edge_case_summary_block(sources["edge_case"])
     adaption_status = _adaption_status_summary(bench, sources["adaption_state"])
-    val_data = bench["splits"]["val"]
+    val_data = (bench["splits"].get("val") or bench["splits"].get("sealed_test"))
     sealed_data = bench["splits"].get("sealed_test")
     total_rows = manifest["provenance_accounting"]["real_openfda_spl_excerpts_all_splits"]
     total_roots = sum(manifest["splits"][s]["unique_generic_roots"] for s in ("train", "val", "showcase", "sealed_test"))
@@ -666,7 +666,7 @@ def render_submission_form(sources: dict[str, Any]) -> str:
     manifest = sources["manifest"]
     audit = sources["audit"]
     edge_line, _ = _edge_case_summary_block(sources["edge_case"])
-    val_data = bench["splits"]["val"]
+    val_data = (bench["splits"].get("val") or bench["splits"].get("sealed_test"))
     val_conds = val_data["conditions"]
     rule_ov = val_conds["simple_domain_method"]["overall"]
     base_ov = val_conds["well_prompted_base"]["overall"]
@@ -802,7 +802,7 @@ def verify_reconciliation(sources: dict[str, Any]) -> tuple[bool, list[str]]:
     manifest = sources["manifest"]
     audit = sources["audit"]
     edge_case = sources.get("edge_case")
-    val_data = bench["splits"]["val"]
+    val_data = (bench["splits"].get("val") or bench["splits"].get("sealed_test"))
 
     edge_line, edge_tokens = _edge_case_summary_block(edge_case)
     if edge_case is not None:

@@ -7,8 +7,9 @@ from typing import Any
 
 from labeldose.schemas import LabelDoseInput
 
-BASE_MODEL_ID: str = "Qwen/Qwen3.5-0.8B"
-BASE_MODEL_REVISION: str = "2fc06364715b967f1860aea9cf38778875588b17"
+BASE_MODEL_ID: str = "Qwen/Qwen3.5-2B"
+BASE_MODEL_REVISION: str = "15852e8c16360a2fea060d615a32b45270f8a8fc"
+BASE_MODEL_SHORT: str = "Qwen3.5-2B"
 DEFAULT_MAX_NEW_TOKENS: int = 512
 
 SYSTEM_PROMPT: str = (

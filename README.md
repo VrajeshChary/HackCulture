@@ -1,16 +1,12 @@
 # LabelDose — FDA Drug Label Renal, Hepatic & CYP Dosing Exception Resolver
 
-- **Hugging Face Model**: https://huggingface.co/vrajeshchary/LabelDose-Qwen3.5-2B-LoRA
-- **Kaggle Model**: https://www.kaggle.com/models/mvrajeshchary/labeldose-qwen3-5-2b-lora
-- **GitHub Repository**: https://github.com/VrajeshChary/HackCulture
-
-**LabelDose** is an open-weights (`Apache-2.0`) clinical decision-support (CDS) label-auditing system built for the **HackCulture Adaptive Intelligence Challenge** (`Qwen/Qwen3.5-2B` LoRA via Adaption `AutoScientist`, `best_win_rate=0.6054` + deterministic label-span guardrails).
+**LabelDose** is an open-weights (`Apache-2.0`) clinical decision-support (CDS) label-auditing system built for the **HackCulture Adaptive Intelligence Challenge** (`Qwen/Qwen3.5-2B`, pinned revision `15852e8c16360a2fea060d615a32b45270f8a8fc` + Adaption `Adaptive Data` & `AutoScientist` + deterministic label-span guardrails).
 
 > **Research-Only Safety Notice**: LabelDose audits provided FDA Structured Product Labeling (SPL) excerpts and outputs structured JSON with exact `verbatim_evidence_span` substrings and calibrated `NEED_INFO` abstention. It is **not** autonomous prescribing.
 
 ## Signature 3-Case Clinical Story (`data/splits/showcase.jsonl`)
 
-1. **Case 1 — Ordinary Workflow (`levetiracetam`, `SC-CASE1A`)**: Adult with normal renal function (`CrCl 88 mL/min`). Zero-shot base `Qwen3.5-0.8B` collapses to `"MONITOR"`; LabelDose targets `"STANDARD"` (`500 mg twice daily`) with exact SPL grounding.
+1. **Case 1 — Ordinary Workflow (`levetiracetam`, `SC-CASE1A`)**: Adult with normal renal function (`CrCl 88 mL/min`). Zero-shot base `Qwen3.5-2B` collapses to `"MONITOR"`; LabelDose targets `"STANDARD"` (`500 mg twice daily`) with exact SPL grounding.
 2. **Case 2 — Single Decisive Fact Reversal (`ranolazine`, `SC-CASE2A` → `SC-CASE2B`)**: Adding documented liver cirrhosis flips the decision from `"DOSE_REDUCE"` (`500 mg twice daily` on moderate CYP3A inhibitor diltiazem) to `"CONTRAINDICATED"` (`adjusted_dose: null`) under strict precedence (`CONTRAINDICATED > DOSE_REDUCE > MONITOR > STANDARD`).
 3. **Case 3 — Missing-Evidence Abstention (`pregabalin`, `SC-CASE3A` → `SC-CASE3B`)**: Pending `CLcr` triggers `"NEED_INFO"` with targeted question `"What is the patient's estimated creatinine clearance (CLcr in mL/min)?"` instead of guessing; supplying `CrCl 68 mL/min` resolves to `"STANDARD"`.
 
@@ -26,30 +22,41 @@
 | `showcase` | `data/splits/showcase.jsonl` | 17 | 8 | 5 | `02d1677f50c75bc958e7cc0ea6fa6769a7649affd0597ca7ca2c9db87a3452f9` |
 | `sealed_test` | `data/splits/sealed_test.jsonl` | 199 | 35 | 23 | `90ed6420a19262f3b7270093b8788e79afa06e1ee0196012177d0e9014c99b95` |
 
-## Reconciled Benchmark Summary (`results/benchmark_results.json`, `2026-12-15T12:02:45Z`)
+## Reconciled Benchmark Summary (`results/benchmark_results.json`, `2026-12-17T17:35:15Z`)
 
-- **Adapter Status**: `pending_adaption_run` (pre-Adaption baseline evaluation locked; Adaption AutoScientist run awaiting `ADAPTION_API_KEY`)
-- **Batched Parity Check**: `3/3` exact matches (`batch_size=8`)
+- **Adapter Status**: `checkpoints/labeldose_lora`
+- **Batched Parity Check**: `3/3` exact matches (`batch_size=16`)
 - **Edge-Case & Product Failure Suite (`results/edge_case_report.json`)**: total=47, passed=47, failed=0, domain_cases=36, domain_families=8, paired_pairs=28.
 
-### Validation Split (`val`, `n=342`, `30` unique generic roots)
+### Validation Split (`val`, `n=199`, `35` unique generic roots)
 
 | Condition | Decision Exact Match | Adjusted Dose Match | Strict JSON | Evidence Grounded | Schema Consistency | `NEED_INFO` F1 | Flip Pair Acc | Invariance Pair Acc | Critical False Reassurance |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `simple_domain_method` | 69.59% (238/342) | 30.68% (54/176) | 100.00% | 100.00% | 100.00% | 0.7736 | 14.63% (6/41) | 26.32% (5/19) | 12.80% (16/125) |
-| `well_prompted_base` | 42.69% (146/342) | 43.18% (76/176) | 100.00% | 72.22% | 86.84% | 0.0377 | 19.51% (8/41) | 15.79% (3/19) | 0.80% (1/125) |
-| `adapted_model` (Adapted Model (Adaption LoRA raw)) | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` |
-| `complete_application` (Complete Application (Adapted LoRA + Guardrails)) | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` | `pending_adaption_run` |
+| `simple_domain_method` | 61.81% (123/199) | 4.88% (6/123) | 100.00% | 100.00% | 100.00% | 0.8182 | 5.56% (1/18) | 0.00% (0/5) | 20.78% (16/77) |
+| `well_prompted_base` | 60.80% (121/199) | 30.89% (38/123) | 100.00% | 81.91% | 94.47% | 0.4444 | 11.11% (2/18) | 40.00% (2/5) | 15.58% (12/77) |
+| `adapted_model` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 98.49% | 97.49% | 0.9429 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
+| `complete_application` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 100.00% | 100.00% | 0.9296 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
 
 ### Paired Comparisons (`val`)
 
 | Comparison | N | Wins | Ties (Both Correct) | Ties (Both Wrong) | Regressions | Decision Δ | Dose Δ | Span Grounded Δ | `NEED_INFO` F1 Δ | Flip Pair Δ | Invariance Pair Δ | Critical False Reassurance Δ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `well_prompted_base_vs_simple_domain_method` | 342 | 56 | 90 | 48 | 148 | -26.90 pp | +12.50 pp | -27.78 pp | -73.59 pp | +4.88 pp | -10.53 pp | -12.00 pp |
+| `well_prompted_base_vs_simple_domain_method` | 199 | 29 | 92 | 47 | 31 | -1.01 pp | +26.01 pp | -18.09 pp | -37.38 pp | +5.55 pp | +40.00 pp | -5.20 pp |
+| `adapted_model_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +16.58 pp | +49.85 pp | 0.00 pp | -20.00 pp | -11.68 pp |
+| `adapted_model_vs_simple_domain_method` | 199 | 39 | 110 | 37 | 13 | +13.06 pp | +22.76 pp | -1.51 pp | +12.47 pp | +5.55 pp | +20.00 pp | -16.88 pp |
+| `complete_application_vs_adapted_model` | 199 | 0 | 149 | 50 | 0 | 0.00 pp | 0.00 pp | +1.51 pp | -1.33 pp | 0.00 pp | 0.00 pp | 0.00 pp |
+| `complete_application_vs_well_prompted_base` | 199 | 41 | 108 | 37 | 13 | +14.07 pp | -3.25 pp | +18.09 pp | +48.52 pp | 0.00 pp | -20.00 pp | -11.68 pp |
 
 ### Sealed Test Status
 
-`frozen_pending_adapted_checkpoint` (`sealed_test`: `199` rows across `35` unique roots, frozen pending locked Adaption LoRA checkpoint).
+`evaluated_with_locked_checkpoint` (`n=199`)
+
+| Condition | Decision Exact Match | Adjusted Dose Match | Strict JSON | Evidence Grounded | Schema Consistency | `NEED_INFO` F1 | Flip Pair Acc | Invariance Pair Acc | Critical False Reassurance |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `simple_domain_method` | 61.81% (123/199) | 4.88% (6/123) | 100.00% | 100.00% | 100.00% | 0.8182 | 5.56% (1/18) | 0.00% (0/5) | 20.78% (16/77) |
+| `well_prompted_base` | 60.80% (121/199) | 30.89% (38/123) | 100.00% | 81.91% | 94.47% | 0.4444 | 11.11% (2/18) | 40.00% (2/5) | 15.58% (12/77) |
+| `adapted_model` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 98.49% | 97.49% | 0.9429 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
+| `complete_application` | 74.87% (149/199) | 27.64% (34/123) | 99.50% | 100.00% | 100.00% | 0.9296 | 11.11% (2/18) | 20.00% (1/5) | 3.90% (3/77) |
 
 ## Quickstart & Clean-Environment Reproduction
 
