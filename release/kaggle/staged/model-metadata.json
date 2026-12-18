@@ -1,10 +1,10 @@
 {
   "ownerSlug": "mvrajeshchary",
-  "title": "LabelDose Qwen3.5-0.8B LoRA",
+  "title": "LabelDose Qwen3.5-2B LoRA",
   "slug": "labeldose-qwen3-5-2b-lora",
   "subtitle": "FDA Drug Label Renal, Hepatic & CYP Dosing Exception Resolver (CC0 openFDA + Adaption AutoScientist)",
   "isPrivate": false,
-  "description": "# LabelDose\n\nLabelDose adapts `Qwen/Qwen3.5-0.8B` (pinned revision `2fc06364715b967f1860aea9cf38778875588b17`, Apache-2.0) on leakage-controlled CC0-1.0 openFDA Structured Product Labeling (SPL) dosing rules to return structured clinical decision-support JSON (`decision`, `adjusted_dose`, `follow_up_question`, `verbatim_evidence_span`).\n\nSee `README.md` for full reconciled evaluation metrics, provenance, and limitations.",
+  "description": "# LabelDose\n\nLabelDose adapts `Qwen/Qwen3.5-2B` (pinned revision `15852e8c16360a2fea060d615a32b45270f8a8fc`, Apache-2.0) on leakage-controlled CC0-1.0 openFDA Structured Product Labeling (SPL) dosing rules to return structured clinical decision-support JSON (`decision`, `adjusted_dose`, `follow_up_question`, `verbatim_evidence_span`).\n\nSee `README.md` for full reconciled evaluation metrics, provenance, and limitations.",
   "publishTime": "2026-12-14",
-  "provenanceSources": "openFDA Drug Label API (CC0-1.0); Qwen/Qwen3.5-0.8B (Apache-2.0)"
+  "provenanceSources": "openFDA Drug Label API (CC0-1.0); Qwen/Qwen3.5-2B (Apache-2.0)"
 }

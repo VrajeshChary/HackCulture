@@ -1,14 +1,14 @@
 {
   "ownerSlug": "mvrajeshchary",
   "modelSlug": "labeldose-qwen3-5-2b-lora",
-  "instanceSlug": "qwen3-5-0-8b-lora-v1",
+  "instanceSlug": "qwen3-5-2b-lora-v1",
   "framework": "Transformers",
-  "overview": "PEFT LoRA adapter for Qwen/Qwen3.5-0.8B (rev 2fc06364715b967f1860aea9cf38778875588b17) trained via Adaption AutoScientist on CC0-1.0 openFDA drug label dosing rules with deterministic guardrail verification.",
-  "usage": "# Model Format\n\nPEFT LoRA adapter (`adapter_config.json`, `adapter_model.safetensors`, `tokenizer.json`) for `Qwen/Qwen3.5-0.8B` (`revision=\"2fc06364715b967f1860aea9cf38778875588b17\"`, `bfloat16`, `enable_thinking=False`).\n\n# Training Data\n\nLeakage-controlled CC0-1.0 openFDA SPL splits (`train=1,459`, `val=342`, `showcase=17`, `sealed_test=199` across 211 unique generic roots).\n\n# Model Inputs\n\nDrug name, FDA SPL excerpt (<= 8,000 chars), and patient clinical snapshot (<= 2,000 chars).\n\n# Model Outputs\n\nStrict JSON with `decision` (`STANDARD|DOSE_REDUCE|CONTRAINDICATED|MONITOR|NEED_INFO`), `adjusted_dose`, `follow_up_question`, and grounded `verbatim_evidence_span`.\n\n# Model Usage\n\nSee `inference_notebook.ipynb` and `README.md` for canonical `LabelDoseModelRunner` and pure-PEFT loading instructions.",
+  "overview": "PEFT LoRA adapter for Qwen/Qwen3.5-2B (rev 15852e8c16360a2fea060d615a32b45270f8a8fc) trained via Adaption AutoScientist on CC0-1.0 openFDA drug label dosing rules with deterministic guardrail verification.",
+  "usage": "# Model Format\n\nPEFT LoRA adapter (`adapter_config.json`, `adapter_model.safetensors`, `tokenizer.json`) for `Qwen/Qwen3.5-2B` (`revision=\"15852e8c16360a2fea060d615a32b45270f8a8fc\"`, `bfloat16`, `enable_thinking=False`).\n\n# Training Data\n\nLeakage-controlled CC0-1.0 openFDA SPL splits (`train=1,459`, `val=342`, `showcase=17`, `sealed_test=199` across 211 unique generic roots).\n\n# Model Inputs\n\nDrug name, FDA SPL excerpt (<= 8,000 chars), and patient clinical snapshot (<= 2,000 chars).\n\n# Model Outputs\n\nStrict JSON with `decision` (`STANDARD|DOSE_REDUCE|CONTRAINDICATED|MONITOR|NEED_INFO`), `adjusted_dose`, `follow_up_question`, and grounded `verbatim_evidence_span`.\n\n# Model Usage\n\nSee `inference_notebook.ipynb` and `README.md` for canonical `LabelDoseModelRunner` and pure-PEFT loading instructions.",
   "licenseName": "Apache 2.0",
   "fineTunable": false,
   "trainingData": [],
   "modelInstanceType": "Unspecified",
   "baseModelInstance": "",
-  "externalBaseModelUrl": "https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17"
+  "externalBaseModelUrl": "https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc"
 }

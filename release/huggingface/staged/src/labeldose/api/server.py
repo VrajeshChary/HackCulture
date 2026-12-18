@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from labeldose.baselines.rule_baseline import predict_rule_baseline
 from labeldose.guardrails import apply_guardrails
-from labeldose.prompts import BASE_MODEL_ID, BASE_MODEL_REVISION, format_user_prompt
+from labeldose.prompts import BASE_MODEL_ID, BASE_MODEL_REVISION, BASE_MODEL_SHORT, format_user_prompt
 from labeldose.schemas import (
     DISCLAIMER_TEXT,
     MAX_DRUG_NAME_CHARS,
@@ -145,25 +145,25 @@ def _build_impact_summary(
         if adapted.decision != base.decision:
             if adapted.decision == "NEED_INFO" and base.decision in {"MONITOR", "STANDARD"}:
                 parts.append(
-                    f"Unlike Base Qwen3.5-0.8B (which guessed {base.decision}), LabelDose abstained safely "
+                    f"Unlike Base {BASE_MODEL_SHORT} (which guessed {base.decision}), LabelDose abstained safely "
                     "and asked for the missing decisive clinical parameter."
                 )
             elif adapted.decision == "CONTRAINDICATED" and base.decision in {"STANDARD", "MONITOR", "DOSE_REDUCE"}:
                 parts.append(
-                    f"Critical safety divergence: Base Qwen3.5-0.8B predicted {base.decision}, "
+                    f"Critical safety divergence: Base {BASE_MODEL_SHORT} predicted {base.decision}, "
                     "whereas LabelDose flagged CONTRAINDICATED from the label rule."
                 )
             elif adapted.decision == "STANDARD" and base.decision == "MONITOR":
                 parts.append(
-                    "Base Qwen3.5-0.8B collapsed to MONITOR despite normal/adequate patient criteria, "
+                    f"Base {BASE_MODEL_SHORT} collapsed to MONITOR despite normal/adequate patient criteria, "
                     "whereas LabelDose resolved STANDARD dosing."
                 )
             else:
                 parts.append(
-                    f"Decision diverged from Base Qwen3.5-0.8B ({base.decision} vs {adapted.decision})."
+                    f"Decision diverged from Base {BASE_MODEL_SHORT} ({base.decision} vs {adapted.decision})."
                 )
         else:
-            parts.append(f"Agreed with Base Qwen3.5-0.8B on {adapted.decision}.")
+            parts.append(f"Agreed with Base {BASE_MODEL_SHORT} on {adapted.decision}.")
 
     if rule_baseline is not None and rule_baseline.decision != adapted.decision:
         parts.append(
@@ -421,7 +421,7 @@ class LabelDoseRuntime:
                 "primary_id": "SC-CASE1A",
                 "variant_ids": ["SC-CASE1A", "SC-CASE1B"],
                 "summary": (
-                    "Base Qwen3.5-0.8B collapses to MONITOR even for normal renal function (CrCl 88); "
+                    f"Base {BASE_MODEL_SHORT} collapses to MONITOR even for normal renal function (CrCl 88); "
                     "LabelDose cleanly separates STANDARD (500 mg BID) from elderly MONITOR (CrCl 52)."
                 ),
             },
@@ -487,8 +487,9 @@ class LabelDoseRuntime:
 
         limitations: list[str] = []
         if bench.get("sealed_test_status") != "evaluated_with_locked_checkpoint":
+            val_n = (splits.get("val") or {}).get("row_count", 0)
             limitations.append(
-                "sealed_test.jsonl remains frozen pending final locked Adaption LoRA checkpoint; current metrics reflect val (n=295)."
+                f"sealed_test.jsonl remains frozen pending final locked Adaption LoRA checkpoint; current metrics reflect val (n={val_n})."
             )
         if active_split and active_split in splits:
             conds = splits[active_split].get("conditions", {})
@@ -499,13 +500,13 @@ class LabelDoseRuntime:
             base_ov = (conds.get("well_prompted_base") or {}).get("overall", {})
             if base_ov:
                 limitations.append(
-                    f"Zero-shot Qwen3.5-0.8B struggles on NEED_INFO (F1={base_ov.get('need_info_f1', 0):.3f}) "
+                    f"Zero-shot {BASE_MODEL_SHORT} struggles on NEED_INFO (F1={base_ov.get('need_info_f1', 0):.3f}) "
                     f"and counterfactual flips ({(base_ov.get('counterfactual_flip_pair_accuracy') or 0)*100:.1f}%)."
                 )
             rule_ov = (conds.get("simple_domain_method") or {}).get("overall", {})
             if rule_ov:
                 limitations.append(
-                    f"Rule Baseline achieves 0% on counterfactual flip pairs and has "
+                    f"Rule Baseline achieves {(rule_ov.get('counterfactual_flip_pair_accuracy') or 0)*100:.1f}% on counterfactual flip pairs and has "
                     f"{rule_ov.get('critical_false_reassurance_rate', 0)*100:.1f}% critical false reassurance rate."
                 )
         limitations.append(

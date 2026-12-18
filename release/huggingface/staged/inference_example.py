@@ -1,4 +1,4 @@
-"""Official inference example for LabelDose (Qwen/Qwen3.5-0.8B + Adaption LoRA).
+"""Official inference example for LabelDose (Qwen/Qwen3.5-2B + Adaption LoRA).
 
 Uses the canonical `labeldose.inference.LabelDoseModelRunner` (which enforces
 `HF_HUB_DISABLE_XET=1`, `use_kernels=False` on Windows, `dtype=torch.bfloat16`,
@@ -22,8 +22,8 @@ from typing import Any
 
 import torch
 
-BASE_MODEL_ID: str = "Qwen/Qwen3.5-0.8B"
-BASE_MODEL_REVISION: str = "2fc06364715b967f1860aea9cf38778875588b17"
+BASE_MODEL_ID: str = "Qwen/Qwen3.5-2B"
+BASE_MODEL_REVISION: str = "15852e8c16360a2fea060d615a32b45270f8a8fc"
 
 SYSTEM_PROMPT: str = (
     "You are LabelDose, a clinical decision-support assistant for FDA drug label dosing evaluation. "
@@ -183,7 +183,7 @@ def main() -> None:
     parser.add_argument(
         "--few-shot",
         action="store_true",
-        help="Use 3-shot prompt (recommended only when running unadapted base Qwen/Qwen3.5-0.8B).",
+        help="Use 3-shot prompt (recommended only when running unadapted base Qwen/Qwen3.5-2B).",
     )
     parser.add_argument(
         "--pure-peft",

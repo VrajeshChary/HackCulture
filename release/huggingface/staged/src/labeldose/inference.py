@@ -1,4 +1,4 @@
-"""Adapter-aware inference and model loader for LabelDose (Qwen/Qwen3.5-0.8B)."""
+"""Adapter-aware inference and model loader for LabelDose (Qwen/Qwen3.5-2B)."""
 
 from __future__ import annotations
 
@@ -157,7 +157,7 @@ def verify_adapter_binding(model: PeftModel, inspection: AdapterInspection) -> d
 
 
 class LabelDoseModelRunner:
-    """Adapter-aware batched greedy inference runner for Qwen/Qwen3.5-0.8B."""
+    """Adapter-aware batched greedy inference runner for Qwen/Qwen3.5-2B."""
 
     def __init__(
         self,
