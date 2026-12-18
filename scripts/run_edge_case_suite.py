@@ -348,7 +348,7 @@ def main() -> None:
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
-        timeout=240,
+        timeout=420,
     )
 
     m4_present = (REPO_ROOT / "src" / "labeldose" / "api" / "server.py").is_file() and (REPO_ROOT / "app" / "index.html").is_file()
